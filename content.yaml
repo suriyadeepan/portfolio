@@ -1,0 +1,297 @@
+# =============================================================================
+# content.yaml — single source of truth for index.html
+# -----------------------------------------------------------------------------
+# Account : <fill in account name below>  |  Email : <fill in email below>
+# Edit this file, then run:   python build.py
+#
+# INLINE MARKUP available in any "rich" text field:
+#   **bold**        -> <strong>
+#   *italic*        -> <em>
+#   `code`          -> <code>
+#   [label](url)    -> link (http/https links open in a new tab)
+# Everything else is HTML-escaped automatically, so write &, <, → etc. as-is.
+# =============================================================================
+
+account:                      # printed as a comment at the top of index.html
+  name: ""
+  email: ""
+
+# ---------------------------------------------------------------- <head> -----
+site:
+  lang: "en"
+  title: "Suriyadeepan Ramamoorthy — AI & ML Engineering Portfolio"
+  description: "Suriyadeepan Ramamoorthy — Senior AI & Machine Learning Engineer with 9 years of experience in LLM/RAG systems, agentic Text-to-SQL, MCP tooling, MLOps, and biomedical NLP."
+  fonts_stylesheet: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap"
+  theme_storage_key: "sr-theme"        # localStorage key for the saved theme
+
+# ------------------------------------------------------------ design tokens --
+theme:
+  font_mono: '"JetBrains Mono", ui-monospace, monospace'
+  font_display: '"Courier New", Courier, monospace'   # h1, h2, metric values
+  column_width: "1040px"
+  label_width: "176px"
+  light:                       # CSS variable name (without --) : value
+    bg: "#f2f0e9"
+    ink-1: "#16150f"
+    ink-2: "#3a382f"
+    ink-3: "#524f45"
+    ink-4: "#cbc7b6"
+    rule: "var(--ink-4)"
+    rule-strong: "#9b9784"
+    accent: "#c25a2e"
+    link: "#a84b22"
+    toggle: "var(--ink-2)"
+    faint: "#16150f06"
+  dark:
+    bg: "#0e0e0c"
+    ink-1: "#f0eee6"
+    ink-2: "#c8c4b8"
+    ink-3: "#969285"
+    ink-4: "#2d2c26"
+    rule: "var(--ink-4)"
+    rule-strong: "#4d4b42"
+    accent: "#2fd0ba"
+    link: "#2fd0ba"
+    toggle: "var(--ink-2)"
+    faint: "#ffffff08"
+
+# --------------------------------------------------------------- branding ----
+brand:
+  text: "SURIYADEEPAN"
+  home_aria_label: "Suriyadeepan Ramamoorthy Portfolio home"
+  top_aria_label: "Back to top"
+  # Logo (nav + footer): zero-radius developer terminal frame + >_ prompt
+  logo_polygons:
+    - "6,12 94,12 94,19 6,19"              # frame top
+    - "6,81 94,81 94,88 6,88"              # frame bottom
+    - "6,12 13,12 13,88 6,88"              # frame left
+    - "87,12 94,12 94,88 87,88"            # frame right
+    - "25,33 35,33 52,50 35,67 25,67 42,50" # prompt >
+    - "54,60 76,60 76,67 54,67"            # prompt _
+  # Favicon: slightly bolder strokes & padding for 16px/32px browser tabs
+  favicon_polygons:
+    - "10,16 90,16 90,24 10,24"            # frame top
+    - "10,76 90,76 90,84 10,84"            # frame bottom
+    - "10,16 18,16 18,84 10,84"            # frame left
+    - "82,16 90,16 90,84 82,84"            # frame right
+    - "27,34 38,34 54,50 38,66 27,66 43,50" # prompt >
+    - "55,58 74,58 74,66 55,66"            # prompt _
+# -------------------------------------------------------------- navigation ---
+nav:
+  aria_label: "Primary navigation"
+  links:
+    - { label: "Projects",   href: "#projects" }
+    - { label: "Experience", href: "#experience" }
+    - { label: "Stack",      href: "#stack" }
+    - { label: "Research",   href: "#research" }
+  button: { label: "GitHub ↗", href: "https://github.com/suriyadeepan" }
+  theme_toggle:
+    aria_label: "Toggle color theme"
+    prefix: "Theme:"
+    icon_light: "◐"
+    icon_dark: "◑"
+    label_light: "Light"
+    label_dark: "Dark"
+    sr_light: ", switch to dark"
+    sr_dark: ", switch to light"
+
+# -------------------------------------------------------------------- hero ---
+hero:
+  eyebrow: "Bengaluru, India · 9 Years · AI / ML / DS"
+  title: "Suriyadeepan Ramamoorthy"
+  lede: "Senior AI & Machine Learning Engineer with 9 years building end-to-end ML, RAG, agentic Text-to-SQL, and cloud inference systems. Led ML teams of 4–7 across banking, generative media, and clinical NLP."
+  metrics_aria_label: "Key career highlights"
+  metrics:
+    - { value: "43.7% → 85.0%", label: "Schema Recall@5 (Banking Text-to-SQL)" }
+    - { value: "72.92%",        label: "Hybrid + Rerank Recall@5 (nse-rag)" }
+    - { value: "7,591",         label: "Regulatory PDFs Indexed (36.8k chunks)" }
+    - { value: "7 Papers",      label: "Published ML Research (incl. Nature)" }
+  notice: "**Open to Senior AI Engineer, Senior MLE, and Senior Data Scientist roles** (India, UAE/Gulf, remote). Browse repositories on [github.com/suriyadeepan](https://github.com/suriyadeepan) or read write-ups at [suriyadeepan.github.io](https://suriyadeepan.github.io)."
+
+# ---------------------------------------------------------------- sections ---
+# Each section has blocks of type: filterable_table | table | code | bullets
+# Table columns: label, optional width ("22%") and nowrap (true/false).
+# Table rows: list of cells. A cell is either a rich-text string or a mapping:
+#   text: rich text      url: wraps text in a link      bold: true
+#   tag: "label"         renders a tag chip instead of text
+#   sub:  "small line"   rendered under the text
+# row_header: true makes the first cell of each row a <th>.
+sections:
+
+  - id: projects
+    title: "Selected projects"
+    blocks:
+      - type: filterable_table
+        filter:
+          aria_label: "Filter projects by category"
+          all_label: "All"
+          count_template: "Showing {visible} of {total}"
+          items:
+            - { key: llm,   label: "LLM & RAG" }
+            - { key: mlops, label: "MLOps & Cloud" }
+            - { key: ml,    label: "ML & GenAI" }
+        table:
+          id: projectsTable
+          row_header: true
+          columns:
+            - { label: "Project",  width: "22%" }
+            - { label: "Focus",    width: "14%", nowrap: true }
+            - { label: "Stack",    width: "24%" }
+            - { label: "Outcomes" }
+          rows:
+            - category: llm
+              cells:
+                - { text: "nse-rag", url: "https://github.com/suriyadeepan/nse-rag", sub: "Dec 2025 – Present" }
+                - { tag: "LLM & RAG" }
+                - "OpenAI, ChromaDB, BM25, RRF, Cohere Rerank"
+                - "7,591 PDFs (36,853 chunks). Recall@5: **43.75% → 72.92%**; MRR: **0.41 → 0.72**; 0.70 s hybrid latency; claim-level citation checks."
+
+            - category: mlops
+              cells:
+                - { text: "nse-mcp", url: "https://github.com/suriyadeepan/nse-mcp", sub: "Dec 2025 – Present" }
+                - { tag: "MLOps & Cloud" }
+                - "DuckDB, Parquet, MCP, AWS Lambda, S3, Terraform, Langfuse"
+                - "Typed MCP analytics server (`stdio` + HTTP) deployed on AWS Lambda with Terraform, IAM boundaries, and pytest verification."
+
+            - category: llm
+              cells:
+                - { text: "Banking Text-to-SQL", sub: "Mashreq · May – Dec 2025" }
+                - { tag: "LLM & RAG" }
+                - "Python, SQL, Agno, BM25, Cohere Rerank, Langfuse"
+                - "Primary architect. Sample schema Recall@5: **43.7% → 85.0%**; MRR: **49.5% → 90.0%**. Multi-model routing with SQL validation."
+
+            - category: ml
+              cells:
+                - { text: "Liquidity / LCR Platform", sub: "Mashreq · Dec 2024 – Mar 2025" }
+                - { tag: "ML & GenAI" }
+                - "Time-series, MLflow, SHAP, Streamlit, Docker"
+                - "Led 4-person team. Automated 30-day LCR forecasting and what-if dashboard, replacing manual spreadsheets (client pilot)."
+
+            - category: ml
+              cells:
+                - { text: "Video & Lifestyle Diffusion", sub: "Moonvalley AI · Nov 2023 – Aug 2024" }
+                - { tag: "ML & GenAI" }
+                - "PyTorch, Diffusers, Accelerate, 8×A100, PiXart, Hunyuan-DiT, ViT, FastAPI"
+                - "Trained text-to-video on WebVid-10M; fine-tuned product replacement pipelines with SD4Match + ViT; deployed real-time inference."
+
+            - category: llm
+              cells:
+                - { text: "Falcon-40B Retail Chatbot", sub: "Saama · Feb – Sep 2023" }
+                - { tag: "LLM & RAG" }
+                - "Falcon-40B, Azure A100, LangChain, Flask, ReactJS"
+                - "Fine-tuned and self-hosted Falcon-40B on Azure (internal pilot), replacing an OpenAI API prototype for store DB reporting."
+
+            - category: mlops
+              cells:
+                - { text: "speckit-lite", url: "https://github.com/suriyadeepan/speckit-lite", sub: "Open Source" }
+                - { tag: "MLOps & Cloud" }
+                - "Python CLI, Codex Skills, `AGENTS.md`"
+                - "Five Codex workflow skills (`plan`, `tasks`, `analyze`, `implement`, `converge`) with `AGENTS.md` for traceable spec-to-verification workflows."
+
+  - id: experience
+    title: "Experience"
+    blocks:
+      - type: table
+        row_header: true
+        columns:
+          - { label: "Period", width: "21%", nowrap: true }
+          - { label: "Role & Company" }
+          - { label: "Key Delivery" }
+        rows:
+          - cells:
+              - "Dec 2025 – Present"
+              - { text: "Independent AI Engineering", bold: true, sub: "Personal Projects" }
+              - "Built `nse-rag` (evaluated hybrid RAG), `nse-mcp` (AWS Lambda + Terraform MCP server), and `speckit-lite`."
+          - cells:
+              - "Oct 2024 – Dec 2025"
+              - { text: "Lead, Technology (Tech Lead, ML)", bold: true, sub: "Synechron Technologies" }
+              - "Architected Mashreq Banking Text-to-SQL pilot and led 4-person team on 30-day LCR forecasting platform."
+          - cells:
+              - "Nov 2023 – Aug 2024"
+              - { text: "Senior ML Engineer / Data Scientist", bold: true, sub: "Moonvalley AI (Remote)" }
+              - "Distributed 8×A100 text-to-video training (WebVid-10M) and Shopify lifestyle image generation pipelines."
+          - cells:
+              - "Sep 2017 – Sep 2023"
+              - { text: "Lead ML Engineer / Data Scientist", bold: true, sub: "Saama Technologies (Chennai)" }
+              - "Self-hosted Falcon-40B chatbot (Feb–Sep 2023); ADE LSTM (**+21%** accuracy); RA risk model (**+8%**); on-prem Airflow/K8s CI/CD."
+
+  - id: stack
+    title: "Technical stack"
+    blocks:
+      - type: table
+        row_header: true
+        columns:
+          - { label: "Domain", width: "24%" }
+          - { label: "Tools & Systems" }
+        rows:
+          - cells:
+              - "LLMs, RAG & Agents"
+              - "Hybrid search (Dense + BM25 + RRF), Cohere Rerank, ChromaDB, FAISS, LangChain, Agno, MCP, Text-to-SQL, Guardrails, Recall@k/MRR eval, Falcon-40B"
+          - cells:
+              - "MLOps & Cloud"
+              - "AWS (Lambda, S3, SageMaker, IAM, CloudWatch), Azure A100, Terraform, Docker, Kubernetes, Airflow, GitHub Actions, MLflow, Langfuse, W&B"
+          - cells:
+              - "ML & Deep Learning"
+              - "PyTorch, TensorFlow, Hugging Face (Diffusers, Accelerate), Multi-GPU training, Diffusion models, ViT, Time-series, SHAP, scikit-learn"
+          - cells:
+              - "Backend & Data"
+              - "Python, SQL, FastAPI, Flask, Streamlit, DuckDB, PyArrow/Parquet, SQLAlchemy, pandas, PostgreSQL, MySQL, pytest"
+      - type: code
+        caption: "json · profile.spec"
+        content: |-
+          {
+            "name": "Suriyadeepan Ramamoorthy",
+            "location": "Bengaluru, India",
+            "experience_years": 9,
+            "focus": ["LLM & RAG", "Agentic Text-to-SQL", "MCP & MLOps", "Applied ML"],
+            "github": "https://github.com/suriyadeepan",
+            "blog": "https://suriyadeepan.github.io"
+          }
+
+  - id: research
+    title: "Research & credentials"
+    blocks:
+      - type: table
+        row_header: true
+        columns:
+          - { label: "Year", width: "10%", nowrap: true }
+          - { label: "Title & Venue" }
+        rows:
+          - cells:
+              - "2022"
+              - "*Primer on Solving Differential Equations Using ML* — Romanian Reports in Physics 74; *Automatic Contact Tracing (BLE + IMU)* — `arXiv:2206.06033`"
+          - cells:
+              - "2021"
+              - "*Bayesian Optimization of Bose-Einstein Condensates* — **Nature Scientific Reports 11**"
+          - cells:
+              - "2019"
+              - "*Pre-trained BioBERT with Attention Visualisation for Medical NLI* — BioNLP / MEDIQA 2019; Talks at **SciPy 2019** (Austin) & **PyCon India 2019** (Chennai)"
+          - cells:
+              - "2018"
+              - "*An Attentive Sequence Model for Adverse Drug Event Extraction* — `arXiv:1801.00625`; *Compositional Attention Networks for QA* — `arXiv:1810.12698`"
+      - type: bullets
+        items:
+          - "**M.S., Software Systems** — BITS Pilani, Goa (2015) · **B.Tech., Electronics & Instrumentation** — Pondicherry Engineering College (2013)"
+          - "**SFI PhD Fellowship (€118,200)** — ML-Labs, Dublin City University (Aug 2021 – Dec 2022); transitioned back to industry applied ML/LLM roles"
+          - "**Employee of the Year 2018** — Saama Technologies"
+
+# ------------------------------------------------------------------ footer ---
+footer:
+  columns:
+    - heading: "Sections"
+      items:
+        - { label: "Projects",   url: "#projects" }
+        - { label: "Experience", url: "#experience" }
+        - { label: "Stack",      url: "#stack" }
+        - { label: "Research",   url: "#research" }
+    - heading: "Repositories"
+      items:
+        - { label: "nse-rag",      url: "https://github.com/suriyadeepan/nse-rag" }
+        - { label: "nse-mcp",      url: "https://github.com/suriyadeepan/nse-mcp" }
+        - { label: "speckit-lite", url: "https://github.com/suriyadeepan/speckit-lite" }
+    - heading: "Links"
+      items:
+        - { label: "github.com/suriyadeepan",  url: "https://github.com/suriyadeepan" }
+        - { label: "suriyadeepan.github.io",   url: "https://suriyadeepan.github.io" }
+        - { text: "Bengaluru, India" }          # no url -> plain text
+  copyright: "© 2026 SURIYADEEPAN RAMAMOORTHY · BENGALURU, INDIA"

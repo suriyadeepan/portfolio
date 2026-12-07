@@ -100,6 +100,10 @@ hero:
   eyebrow: "Bengaluru, India · 9 Years · AI / ML / DS"
   title: "Suriyadeepan Ramamoorthy"
   lede: "Senior AI & Machine Learning Engineer with 9 years building end-to-end ML, RAG, agentic Text-to-SQL, and cloud inference systems. Led ML teams of 4–7 across banking, generative media, and clinical NLP."
+  resume:
+    label: "View resume on GitHub"
+    href: "https://github.com/suriyadeepan/portfolio/blob/main/resume/Suriyadeepan%20Ramamoorthy%20-%20Resume.pdf"
+    file_size: "PDF · 113 KB"
   metrics_aria_label: "Key career highlights"
   metrics:
     - { value: "43.7% → 85.0%", label: "Schema Recall@5 (Banking Text-to-SQL)" }
@@ -245,6 +249,7 @@ sections:
             "experience_years": 9,
             "focus": ["LLM & RAG", "Agentic Text-to-SQL", "MCP & MLOps", "Applied ML"],
             "github": "https://github.com/suriyadeepan",
+            "linkedin": "https://www.linkedin.com/in/suriyadeepanr/",
             "blog": "https://suriyadeepan.github.io"
           }
 
@@ -292,6 +297,7 @@ footer:
     - heading: "Links"
       items:
         - { label: "github.com/suriyadeepan",  url: "https://github.com/suriyadeepan" }
+        - { label: "linkedin.com/in/suriyadeepanr", url: "https://www.linkedin.com/in/suriyadeepanr/" }
         - { label: "suriyadeepan.github.io",   url: "https://suriyadeepan.github.io" }
         - { text: "Bengaluru, India" }          # no url -> plain text
   copyright: "© 2026 SURIYADEEPAN RAMAMOORTHY · BENGALURU, INDIA"

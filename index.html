@@ -374,6 +374,50 @@
       font-size: 15px;
     }
 
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .resume-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      min-width: 240px;
+      padding: 14px 18px;
+      border: 1px solid var(--ink-1);
+      background: var(--accent);
+      box-shadow: 5px 5px 0 var(--ink-1);
+      color: var(--ink-1);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      transition: transform 120ms ease, box-shadow 120ms ease;
+    }
+
+    .resume-link:hover {
+      color: var(--ink-1);
+      transform: translate(2px, 2px);
+      box-shadow: 3px 3px 0 var(--ink-1);
+    }
+
+    .resume-arrow {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .resume-meta {
+      color: var(--ink-3);
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
     /* ==========================================================================
        5. 4-CARD METRICS STRIP (UNDER HERO)
        ========================================================================== */
@@ -933,6 +977,10 @@
       <p class="lede">
         Senior AI &amp; Machine Learning Engineer with 9 years building end-to-end ML, RAG, agentic Text-to-SQL, and cloud inference systems. Led ML teams of 4–7 across banking, generative media, and clinical NLP.
       </p>
+      <div class="hero-actions">
+        <a class="resume-link" href="https://github.com/suriyadeepan/portfolio/blob/main/resume/Suriyadeepan%20Ramamoorthy%20-%20Resume.pdf" target="_blank" rel="noopener">View resume on GitHub<span class="resume-arrow" aria-hidden="true">↗</span></a>
+        <span class="resume-meta">PDF · 113 KB</span>
+      </div>
 
       <div class="metrics-strip" aria-label="Key career highlights">
         <div class="metric-card">
@@ -1119,6 +1167,7 @@
   "experience_years": 9,
   "focus": ["LLM &amp; RAG", "Agentic Text-to-SQL", "MCP &amp; MLOps", "Applied ML"],
   "github": "https://github.com/suriyadeepan",
+  "linkedin": "https://www.linkedin.com/in/suriyadeepanr/",
   "blog": "https://suriyadeepan.github.io"
 }</code></pre>
       </figure>
@@ -1201,6 +1250,7 @@
         <div class="footer-col">
           <span class="footer-head">Links</span>
           <a href="https://github.com/suriyadeepan" target="_blank" rel="noopener">github.com/suriyadeepan</a>
+          <a href="https://www.linkedin.com/in/suriyadeepanr/" target="_blank" rel="noopener">linkedin.com/in/suriyadeepanr</a>
           <a href="https://suriyadeepan.github.io" target="_blank" rel="noopener">suriyadeepan.github.io</a>
           <span class="footer-text">Bengaluru, India</span>
         </div>

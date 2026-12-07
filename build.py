@@ -282,6 +282,22 @@ def build(cfg, css_template):
         "        </div>"
         for m in hero["metrics"]
     )
+    resume = hero.get("resume")
+    resume_link = (
+        link(
+            resume["href"],
+            rich(resume["label"]) + '<span class="resume-arrow" aria-hidden="true">↗</span>',
+            "resume-link",
+        )
+        if resume else ""
+    )
+    resume_html = (
+        '      <div class="hero-actions">\n'
+        f'        {resume_link}\n'
+        f'        <span class="resume-meta">{esc(resume["file_size"])}</span>\n'
+        '      </div>'
+        if resume else ""
+    )
 
     # ---- sections ----
     sections = []
@@ -391,6 +407,7 @@ def build(cfg, css_template):
       <p class="lede">
         {rich(hero['lede'])}
       </p>
+{resume_html}
 
       <div class="metrics-strip" aria-label="{attr(hero['metrics_aria_label'])}">
 {metrics}

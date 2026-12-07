@@ -20,7 +20,7 @@ account:                      # printed as a comment at the top of index.html
 site:
   lang: "en"
   title: "Suriyadeepan Ramamoorthy — AI & ML Engineering Portfolio"
-  description: "Suriyadeepan Ramamoorthy — Senior AI & Machine Learning Engineer with 9 years of experience in LLM/RAG systems, agentic Text-to-SQL, MCP tooling, MLOps, and biomedical NLP."
+  description: "Suriyadeepan Ramamoorthy — Senior AI & Machine Learning Engineer with 8 years of experience in LLM/RAG systems, agentic Text-to-SQL, MCP tooling, MLOps, and biomedical NLP."
   fonts_stylesheet: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap"
   theme_storage_key: "sr-theme"        # localStorage key for the saved theme
 
@@ -97,9 +97,9 @@ nav:
 
 # -------------------------------------------------------------------- hero ---
 hero:
-  eyebrow: "Bengaluru, India · 9 Years · AI / ML / DS"
+  eyebrow: "Bengaluru, India · 8 Years · AI / ML / DS"
   title: "Suriyadeepan Ramamoorthy"
-  lede: "Senior AI & Machine Learning Engineer with 9 years building end-to-end ML, RAG, agentic Text-to-SQL, and cloud inference systems. Led ML teams of 4–7 across banking, generative media, and clinical NLP."
+  lede: "Senior AI & Machine Learning Engineer with 8 years building end-to-end ML, RAG, agentic Text-to-SQL, and cloud inference systems. Led ML teams of 4–7 across banking, generative media, and clinical NLP."
   resume:
     download:
       label: "Download Resume"
@@ -250,7 +250,7 @@ sections:
           {
             "name": "Suriyadeepan Ramamoorthy",
             "location": "Bengaluru, India",
-            "experience_years": 9,
+            "experience_years": 8,
             "focus": ["LLM & RAG", "Agentic Text-to-SQL", "MCP & MLOps", "Applied ML"],
             "github": "https://github.com/suriyadeepan",
             "linkedin": "https://www.linkedin.com/in/suriyadeepanr/",

@@ -283,17 +283,19 @@ def build(cfg, css_template):
         for m in hero["metrics"]
     )
     resume = hero.get("resume")
-    resume_link = (
-        link(
-            resume["href"],
-            rich(resume["label"]) + '<span class="resume-arrow" aria-hidden="true">↗</span>',
-            "resume-link",
+    resume_buttons = "\n".join(
+        "        " + link(
+            item["href"],
+            rich(item["label"]) + f'<span class="resume-arrow" aria-hidden="true">{icon}</span>',
+            "resume-link" if kind == "download" else "resume-link resume-link-secondary",
         )
-        if resume else ""
+        for kind, icon in (("view", "↗"), ("download", "↓"))
+        if resume and resume.get(kind)
+        for item in (resume[kind],)
     )
     resume_html = (
         '      <div class="hero-actions">\n'
-        f'        {resume_link}\n'
+        f'{resume_buttons}\n'
         f'        <span class="resume-meta">{esc(resume["file_size"])}</span>\n'
         '      </div>'
         if resume else ""

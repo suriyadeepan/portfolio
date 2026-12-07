@@ -101,8 +101,12 @@ hero:
   title: "Suriyadeepan Ramamoorthy"
   lede: "Senior AI & Machine Learning Engineer with 9 years building end-to-end ML, RAG, agentic Text-to-SQL, and cloud inference systems. Led ML teams of 4–7 across banking, generative media, and clinical NLP."
   resume:
-    label: "View resume on GitHub"
-    href: "https://github.com/suriyadeepan/portfolio/blob/main/resume/Suriyadeepan%20Ramamoorthy%20-%20Resume.pdf"
+    download:
+      label: "Download Resume"
+      href: "https://github.com/suriyadeepan/portfolio/raw/refs/heads/main/resume/Suriyadeepan%20Ramamoorthy%20-%20Resume.pdf"
+    view:
+      label: "View Resume"
+      href: "https://docs.google.com/document/d/1EiOhIv953u_bVRiAPDSXAtXX4xRbG2alj6A1emlqNAs/edit?usp=sharing"
     file_size: "PDF · 113 KB"
   metrics_aria_label: "Key career highlights"
   metrics:

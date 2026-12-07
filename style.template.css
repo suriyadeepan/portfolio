@@ -338,6 +338,16 @@
       box-shadow: 3px 3px 0 var(--ink-1);
     }
 
+    .resume-link-secondary {
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .resume-link-secondary:hover {
+      background: var(--faint);
+      box-shadow: 3px 3px 0 var(--ink-1);
+    }
+
     .resume-arrow {
       font-size: 20px;
       line-height: 1;

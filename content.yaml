@@ -114,7 +114,7 @@ hero:
     - { value: "72.92%",        label: "Hybrid + Rerank Recall@5 (nse-rag)" }
     - { value: "7,591",         label: "Regulatory PDFs Indexed (36.8k chunks)" }
     - { value: "7 Papers",      label: "Published ML Research (incl. Nature)" }
-  notice: "**Open to Senior AI Engineer, Senior MLE, and Senior Data Scientist roles** (India, UAE/Gulf, remote). Browse repositories on [github.com/suriyadeepan](https://github.com/suriyadeepan) or read write-ups at [suriyadeepan.github.io](https://suriyadeepan.github.io)."
+  notice: "**Open to Senior AI Engineer, Senior MLE, and Senior Data Scientist roles** (India, UAE/Gulf, remote). Browse repositories on [github.com/suriyadeepan](https://github.com/suriyadeepan) or read write-ups at [suriyadeepan.github.io](https://suriyadeepan.github.io). Over a decade of research in ML and AI, with **100+ citations** — [Google Scholar](https://scholar.google.com/citations?user=oKeMQ2UAAAAJ&hl=en)."
 
 # ---------------------------------------------------------------- sections ---
 # Each section has blocks of type: filterable_table | table | code | bullets
@@ -254,6 +254,7 @@ sections:
             "focus": ["LLM & RAG", "Agentic Text-to-SQL", "MCP & MLOps", "Applied ML"],
             "github": "https://github.com/suriyadeepan",
             "linkedin": "https://www.linkedin.com/in/suriyadeepanr/",
+            "google_scholar": "https://scholar.google.com/citations?user=oKeMQ2UAAAAJ&hl=en",
             "blog": "https://suriyadeepan.github.io"
           }
 
@@ -302,6 +303,7 @@ footer:
       items:
         - { label: "github.com/suriyadeepan",  url: "https://github.com/suriyadeepan" }
         - { label: "linkedin.com/in/suriyadeepanr", url: "https://www.linkedin.com/in/suriyadeepanr/" }
+        - { label: "Google Scholar", url: "https://scholar.google.com/citations?user=oKeMQ2UAAAAJ&hl=en" }
         - { label: "suriyadeepan.github.io",   url: "https://suriyadeepan.github.io" }
         - { text: "Bengaluru, India" }          # no url -> plain text
   copyright: "© 2026 SURIYADEEPAN RAMAMOORTHY · BENGALURU, INDIA"

@@ -19,4 +19,4 @@ The build regenerates `index.html`; edit the YAML and renderer/styles rather tha
 
 ## Configure a social preview image
 
-No suitable preview image is currently in the repository. When an approved static image is available, add its path to `site.og_image` in `content.yaml` and rebuild. The generated head will then include the OpenGraph image metadata.
+`site.og_image` currently points to `https://suriyadeepan.github.io/portfolio/images/social.png`. Replace it with the absolute hosted URL if you change the asset, then rebuild so the OpenGraph metadata stays current.

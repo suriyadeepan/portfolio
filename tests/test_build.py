@@ -1,5 +1,6 @@
 import html
 import re
+import struct
 import unittest
 from pathlib import Path
 
@@ -30,7 +31,7 @@ class PortfolioBuildTests(unittest.TestCase):
     def test_flagship_evidence_and_writing_index_render(self):
         decoded = html.unescape(self.html)
         for evidence in (
-            "43.7% · dense", "85.0% · hybrid + rerank", "49.5%", "90.0%",
+            "8+ Years · Teams of 4–7", "43.7% · dense", "85.0% · hybrid + rerank", "49.5%", "90.0%",
             "43.75% · dense", "72.92% · hybrid + rerank", "0.70 s · hybrid",
             "1.46 s · with rerank", "~$0.0007 / answer", "Bounded outputs",
             "Stable error codes", "Explicit handling", "Parity checks",
@@ -60,13 +61,17 @@ class PortfolioBuildTests(unittest.TestCase):
             self.assertIn(href, html.unescape(self.html))
         self.assertIn('property="og:type" content="website"', self.html)
         self.assertIn('name="twitter:card" content="summary_large_image"', self.html)
-        self.assertIn("TODO: Add a static preview image", self.html)
+        self.assertIn('property="og:image" content="https://suriyadeepan.github.io/portfolio/images/social.png"', self.html)
         self.assertEqual(self.html.count('class="action-bar '), 2)
         self.assertIn('class="tag">Published Research</span>', self.html)
+        png = (ROOT / "images/social.png").read_bytes()
+        self.assertEqual(png[:8], b"\x89PNG\r\n\x1a\n")
+        self.assertEqual(struct.unpack(">II", png[16:24]), (2400, 1260))
 
     def test_facts_and_repository_links_are_current(self):
-        self.assertNotRegex(self.content_text + self.html, re.compile(r"\b8\s+years\b", re.I))
-        self.assertIn("9 years", self.content_text)
+        self.assertIn("8+ years", self.content_text)
+        self.assertNotRegex(self.content_text + self.html, re.compile(r"\b9\s+years\b", re.I))
+        self.assertIn('"experience_years": "8+"', html.unescape(self.html))
         self.assertIn("Feb – Sep 2023", self.content_text)
         self.assertIn("https://github.com/suriyadeepan/nse-rag", self.html)
         self.assertIn("https://github.com/suriyadeepan/nse-mcp", self.html)

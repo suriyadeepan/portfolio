@@ -10,11 +10,11 @@
 
 ## R002. Hero, actions, and profile facts
 
-- **R002.1** State 9 years of experience consistently.
-- **R002.2** Add a crisp two-sentence summary covering end-to-end ML, NLP, and LLM systems across finance, healthcare, and generative media, focused on hybrid RAG, agentic Text-to-SQL, evaluation harnesses, and cloud/MLOps.
+- **R002.1** State 8+ years of experience consistently, matching the latest user direction and supplied social image.
+- **R002.2** Add a crisp two-sentence summary covering 8+ years building end-to-end ML, NLP, and LLM systems across finance, healthcare, and generative media, focused on hybrid RAG, agentic Text-to-SQL, evaluation harnesses, and cloud/MLOps.
 - **R002.3** Add `currently_building` with `speckit-lite` linked to `https://github.com/suriyadeepan/speckit-lite` and `vram8_bench` as active local-LLM 8 GB VRAM benchmarking work (no link required).
 - **R002.4** Add zero-PII Hero and Footer actions for LinkedIn (`https://www.linkedin.com/in/suriyadeepanr/`), GitHub (`https://github.com/suriyadeepan`), Google Scholar (`https://scholar.google.com/citations?user=oKeMQ2UAAAAJ&hl=en`), and Blog (`https://suriyadeepan.github.io`).
-- **R002.5** Rebalance the four metrics to: `9 Years · Teams of 4–7` (end-to-end systems across finance, healthcare, generative media); `43.7% → 85.0% Recall@5` (hybrid retrieval and eval harnesses, Mashreq Text-to-SQL and `nse-rag`); `8x A100 · Self-Hosted 40B` (distributed diffusion training and private Falcon-40B serving on Azure); `7 Papers · 100+ Citations` (*Nature Scientific Reports*, BioNLP, SciPy and PyCon India talks).
+- **R002.5** Rebalance the four metrics to: `8+ Years · Teams of 4–7` (end-to-end systems across finance, healthcare, generative media); `43.7% → 85.0% Recall@5` (hybrid retrieval and eval harnesses, Mashreq Text-to-SQL and `nse-rag`); `8x A100 · Self-Hosted 40B` (distributed diffusion training and private Falcon-40B serving on Azure); `7 Papers · 100+ Citations` (*Nature Scientific Reports*, BioNLP, SciPy and PyCon India talks).
 - **R002.6** Date Falcon-40B Feb – Sep 2023.
 
 ## R003. Flagship system deep dives
@@ -38,7 +38,7 @@
 
 ## R005. Verification
 
-- **R005.1** Validate YAML parsing and run the content-to-HTML build; confirm generated `index.html` is current.
-- **R005.2** Search `content.yaml`, generated `index.html`, its social metadata, and the `profile.json` data for phone numbers, personal email addresses, the prohibited legacy domain, lingering 8-years claims, Falcon dates, and exact repository URLs. Package author metadata is outside this portfolio-output scan and remains unchanged per user direction.
+- **R005.1** Validate YAML parsing and run the content-to-HTML build; confirm generated `index.html` is current and `og:image` references the supplied social preview.
+- **R005.2** Search `content.yaml`, generated `index.html`, its social metadata, and the `profile.json` data for phone numbers, personal email addresses, the prohibited legacy domain, stale experience-duration claims, Falcon dates, and exact repository URLs. Package author metadata is outside this portfolio-output scan and remains unchanged per user direction.
 - **R005.3** Verify light/dark legibility for flagships, flow blocks, details drawer, and mobile stacked table; verify responsive behavior without horizontal overflow.
 - **R005.4** Report exact changed files and any remaining manual step, including an OpenGraph preview asset if needed.

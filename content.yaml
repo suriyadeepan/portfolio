@@ -20,11 +20,11 @@ account:                      # printed as a comment at the top of index.html
 site:
   lang: "en"
   title: "Suriyadeepan Ramamoorthy — AI & ML Engineering Portfolio"
-  description: "Senior AI and ML engineer with 9 years building end-to-end ML, NLP, and LLM systems across finance, healthcare, and generative media. Focused on hybrid RAG, agentic Text-to-SQL, evaluation, and cloud MLOps."
+  description: "Senior AI and ML engineer with 8+ years building end-to-end ML, NLP, and LLM systems across finance, healthcare, and generative media. Focused on hybrid RAG, agentic Text-to-SQL, evaluation, and cloud MLOps."
   og_title: "Suriyadeepan Ramamoorthy — Proof-of-Work Hub"
   og_description: "Selected AI/ML systems, evaluation evidence, research, and open-source engineering."
   url: "https://suriyadeepan.github.io/portfolio/"
-  # TODO: Add a static preview image and set og_image once the approved asset is available.
+  og_image: "https://suriyadeepan.github.io/portfolio/images/social.png"
   fonts_stylesheet: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
   theme_storage_key: "sr-theme"        # localStorage key for the saved theme
 
@@ -101,9 +101,9 @@ nav:
 
 # -------------------------------------------------------------------- hero ---
 hero:
-  eyebrow: "Bengaluru, India · 9 Years · AI / ML / DS"
+  eyebrow: "Bengaluru, India · 8+ Years · AI / ML / DS"
   title: "Suriyadeepan Ramamoorthy"
-  lede: "With 9 years building end-to-end ML, NLP, and LLM systems across finance, healthcare, and generative media, I take systems from research through production. My current focus is hybrid RAG, agentic Text-to-SQL, evaluation harnesses, and cloud/MLOps."
+  lede: "With 8+ years building end-to-end ML, NLP, and LLM systems across finance, healthcare, and generative media, I take systems from research through production. My current focus is hybrid RAG, agentic Text-to-SQL, evaluation harnesses, and cloud/MLOps."
   currently_building:
     - { label: "speckit-lite", url: "https://github.com/suriyadeepan/speckit-lite" }
     - { label: "vram8_bench · local-LLM benchmarking for 8 GB VRAM" }
@@ -122,7 +122,7 @@ hero:
     file_size: "PDF · 95 KB"
   metrics_aria_label: "Key career highlights"
   metrics:
-    - { value: "9 Years · Teams of 4–7", label: "End-to-end ML, NLP & LLM systems across finance, healthcare & generative media" }
+    - { value: "8+ Years · Teams of 4–7", label: "End-to-end ML, NLP & LLM systems across finance, healthcare & generative media" }
     - { value: "43.7% → 85.0% Recall@5", label: "Hybrid retrieval & eval harnesses (Mashreq Text-to-SQL & nse-rag)" }
     - { value: "8x A100 · Self-Hosted 40B", label: "Distributed diffusion training & private Falcon-40B serving on Azure" }
     - { value: "7 Papers · 100+ Citations", label: "Nature Scientific Reports, BioNLP, SciPy & PyCon India talks" }
@@ -366,7 +366,7 @@ writing:
 profile:
   name: "Suriyadeepan Ramamoorthy"
   location: "Bengaluru, India"
-  experience_years: 8
+  experience_years: "8+"
   focus: ["Hybrid RAG", "Agentic Text-to-SQL", "Evaluation Harnesses", "Cloud/MLOps"]
   github: "https://github.com/suriyadeepan"
   linkedin: "https://www.linkedin.com/in/suriyadeepanr/"

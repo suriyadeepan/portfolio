@@ -28,3 +28,10 @@ Record implementation changes and verification evidence here as tasks are comple
 Automated verification: YAML parsing succeeded; `uv run python -m unittest discover -s tests -v` passed all 10 tests. Two consecutive `uv run python build.py` runs produced the same `index.html` SHA-256 (`b51a430401cb1f81f2b66c0893b858b2d1a1325f8322af784dfa5184027e11c5`). Regression tests cover the requested markers, seven papers, contact-data scan of YAML/HTML, both flagship metric schemas, file-size metadata, and fonts. A baseline comparison confirmed `font_mono`, `font_display`, `fonts_stylesheet`, `site.og_image`, and all CSS `font-family` declarations are unchanged. Generated HTML searches found no stale markers, blank account/email labels, or template placeholders.
 
 Browser verification: Chrome device-metrics emulation at 320, 390, 768, and 1280 CSS px reported document/body widths equal to viewport width at each size. At widths through 768px the project table rows display as stacked blocks, its header is hidden, metrics remain in responsive columns, and empty flagship context cells are hidden. At 1280px the archive retains table rows and empty contexts are regular table cells. Light and dark theme screenshots at 390px were visually reviewed; computed body backgrounds were `rgb(242, 240, 233)` and `rgb(14, 14, 12)` respectively. No hosted deployment was performed or needed for this change.
+
+## Copy-only follow-up
+
+- Added requirement R006, plan P007, and task T009 for the exact vram8_bench and nse-mcp metrics wording; no layout or typography work was included.
+- Updated `content.yaml` with the parenthesized vram8_bench label and the four requested `spec`/`context` pairs. `metrics_mode: "specs"` remains unchanged.
+- `python build.py` could not run because `python` is unavailable in the shell (`zsh: command not found: python`). The repository-prescribed fallback `uv run python build.py` succeeded and wrote `index.html`.
+- Inspected `git diff -- content.yaml index.html`: the generated HTML changed only the currently-building line and the nse-mcp metrics table. No CSS, font, or layout files changed. `git diff --check` passed.

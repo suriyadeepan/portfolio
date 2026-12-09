@@ -50,3 +50,9 @@
 - **P006.1** Content and contact-data constraints: R001, R002, R003.1–R003.4, R004.
 - **P006.2** Renderer and CSS behavior: R005.1–R005.4.
 - **P006.3** Build, regression, browser, and content-data scan evidence: R001.3, R005.5.
+
+## P007. Copy-only follow-up
+
+- **P007.1** Update only the `hero.currently_building` vram8_bench label and the four `nse-mcp` flagship metric values/contexts in `content.yaml`, preserving the existing `spec` schema and `metrics_mode`. Requirements: R006.1–R006.2.
+- **P007.2** Run `python build.py` to regenerate `index.html`, then inspect the diff to confirm it changes only those content blocks. Do not edit CSS, font declarations, or layout. Requirements: R006.3.
+- **P007.3** Record the exact build and diff verification evidence in the implementation journal. Files: `docs/002-content-polish.md`.

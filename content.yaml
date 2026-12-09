@@ -107,7 +107,7 @@ hero:
   lede: "With 8+ years building end-to-end ML, NLP, and LLM systems across finance, healthcare, and generative media, I take systems from research through production. My current focus is hybrid RAG, agentic Text-to-SQL, evaluation harnesses, and cloud/MLOps."
   currently_building:
     - { label: "speckit-lite", url: "https://github.com/suriyadeepan/speckit-lite" }
-    - { label: "vram8_bench · local-LLM benchmarking for 8 GB VRAM" }
+    - { label: "vram8_bench (local-LLM benchmarking for 8 GB VRAM)" }
   actions:
     - { label: "LinkedIn", url: "https://www.linkedin.com/in/suriyadeepanr/" }
     - { label: "GitHub", url: "https://github.com/suriyadeepan" }
@@ -371,10 +371,10 @@ flagship_projects:
       - "Terraform + IAM + CloudWatch + pytest"
     metrics_mode: "specs"
     metrics:
-      - { label: "Runtime", spec: "Python ≥3.15 project; Lambda image uses Python 3.14", context: "pyproject.toml · Dockerfile.lambda" }
-      - { label: "Query engine", spec: "DuckDB over S3-partitioned Parquet; IST sessions", context: "src/server/" }
-      - { label: "Provisioning", spec: "Terraform · Lambda · Function URL · IAM · CloudWatch", context: "terraform/" }
-      - { label: "Verification", spec: "pytest · local/remote parity checks", context: "tests/ · verify_remote_analytics.py" }
+      - { label: "Runtime", spec: "Python 3.14 AWS Lambda container", context: "Containerized runtime" }
+      - { label: "Query engine", spec: "DuckDB over S3-partitioned Parquet", context: "IST trading sessions" }
+      - { label: "Provisioning", spec: "Terraform-managed AWS Lambda & Function URL", context: "IAM · CloudWatch" }
+      - { label: "Verification", spec: "pytest suite & local/remote parity checks", context: "stdio · Streamable HTTP" }
     artifact_caption: "Repository MCP test response · bounded empty result with explicit no-data status"
     artifact: |-
       {

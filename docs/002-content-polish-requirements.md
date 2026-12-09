@@ -40,3 +40,9 @@
 - **R005.3** Extend flagship rendering to support both four-column baseline/result/context tables and three-column spec/context tables; omit empty context cells cleanly.
 - **R005.4** Preserve the typography declarations exactly while making only the requested empty-cell mobile CSS change.
 - **R005.5** Verify YAML parsing and generated output; scan `content.yaml` and `index.html` for phone numbers, personal email addresses, `suriya.app`, `PiXart`, `pilot`, `&AMP;`, blank account/email labels, and artifact placeholders. Verify seven papers, no duplicate footer actions, unchanged fonts and `site.og_image`, plus light/dark and narrow-screen rendering.
+
+## R006. Copy-only follow-up
+
+- **R006.1** In `hero.currently_building`, change the `vram8_bench` label to `vram8_bench (local-LLM benchmarking for 8 GB VRAM)`.
+- **R006.2** In the `nse-mcp` flagship metrics, preserve the `spec` value key and set Runtime to `Python 3.14 AWS Lambda container` / `Containerized runtime`; Query engine to `DuckDB over S3-partitioned Parquet` / `IST trading sessions`; Provisioning to `Terraform-managed AWS Lambda & Function URL` / `IAM · CloudWatch`; and Verification to `pytest suite & local/remote parity checks` / `stdio · Streamable HTTP`, where each pair is value / context.
+- **R006.3** Regenerate `index.html` with `python build.py`. The generated diff must be limited to the currently-building label and the four `nse-mcp` metric rows. No CSS, font, or layout changes are in scope.

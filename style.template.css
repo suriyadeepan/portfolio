@@ -29,6 +29,13 @@
       min-height: 100vh;
     }
 
+    p,
+    .flagship-description,
+    .notice,
+    #projectsTable tbody td:last-child {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
     ::selection {
       background: var(--accent);
       color: var(--bg);
@@ -360,6 +367,37 @@
       text-transform: uppercase;
     }
 
+    .currently-building {
+      margin-top: 16px;
+      font-size: 13px;
+    }
+
+    .ui-label,
+    .action-bar,
+    .flagship-meta,
+    .flagship-card h4,
+    .profile-hint,
+    .artifact figcaption,
+    .writing-topics {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .ui-label { color: var(--ink-3); }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin-top: 16px;
+      line-height: 1.7;
+    }
+
+    .action-bar a { color: var(--ink-2); }
+    .action-bar a:hover { color: var(--link); }
+
     /* ==========================================================================
        5. 4-CARD METRICS STRIP (UNDER HERO)
        ========================================================================== */
@@ -408,6 +446,105 @@
       line-height: 1.45;
       color: var(--ink-3);
     }
+
+    .metric-label { font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+
+    /* Flagship systems: structured evidence blocks on the existing palette. */
+    .flagship-section .flagship-list,
+    .flagship-list {
+      display: grid;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .flagship-card {
+      min-width: 0;
+      border: 1px solid var(--rule-strong);
+      background: var(--faint);
+      padding: 18px;
+    }
+
+    .flagship-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 12px;
+    }
+
+    .flagship-head h3 {
+      color: var(--ink-1);
+      font-family: var(--font-display);
+      font-size: 19px;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .flagship-meta { color: var(--ink-3); margin-top: 4px; }
+    .flagship-repo { font: 11px/1.6 var(--font-mono); text-align: right; }
+    .flagship-description { margin-top: 12px; font-size: 14px; }
+    .flagship-card h4 { color: var(--ink-3); margin-top: 18px; }
+
+    .architecture-flow {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 9px;
+      font: 11px/1.5 var(--font-mono);
+    }
+
+    .flow-step {
+      counter-increment: flow;
+      border: 1px solid var(--rule-strong);
+      color: var(--ink-2);
+      background: var(--bg);
+      padding: 7px 9px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .architecture-flow { counter-reset: flow; }
+    .flow-step::before {
+      content: counter(flow, decimal-leading-zero) " / ";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .flagship-table-wrap { overflow-x: auto; margin-top: 14px; border: 1px solid var(--rule); }
+    .flagship-metrics { font: 11px/1.5 var(--font-mono); }
+    .flagship-metrics th, .flagship-metrics td { padding: 7px 9px; }
+    .flagship-metrics tbody th { font-size: 11px; }
+
+    .artifact { border: 1px solid var(--rule); margin-top: 14px; min-width: 0; }
+    .artifact figcaption { color: var(--ink-3); padding: 7px 10px; border-bottom: 1px solid var(--rule); }
+    .artifact pre { margin: 0; }
+
+    .writing-content p + p { margin-top: 8px; }
+    .writing-topics { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+    .profile-drawer {
+      max-width: var(--col);
+      margin: 0 auto;
+      border: 1px solid var(--rule-strong);
+      border-bottom: none;
+      padding: 14px 18px;
+      color: var(--ink-2);
+    }
+
+    .profile-drawer summary {
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--ink-1);
+      font: 12px var(--font-mono);
+      list-style-position: inside;
+    }
+
+    .profile-hint { color: var(--ink-3); }
+    .profile-drawer pre { margin-top: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
 
     /* Notice callout box */
     .notice {
@@ -557,6 +694,8 @@
       padding: 2px 6px;
       line-height: 1.3;
     }
+
+    .section-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 
     /* Inline code & code blocks */
     code, pre {
@@ -787,6 +926,61 @@
       .sec > h2 + * {
         margin-top: 0;
       }
+      .metrics-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .metric-card:nth-child(2) { border-right: none; }
+      .metric-card:nth-child(3) { border-bottom: none; }
+      .metric-card:nth-child(4) { border-right: none; }
+      .flagship-card { padding: 12px; }
+      .flagship-head { flex-direction: column; gap: 6px; }
+      .flagship-repo { text-align: left; overflow-wrap: anywhere; }
+      .architecture-flow { display: grid; grid-template-columns: minmax(0, 1fr); }
+      #projectsTable,
+      #projectsTable tbody,
+      #projectsTable tr,
+      #projectsTable th,
+      #projectsTable td { display: block; width: 100%; }
+      #projectsTable thead { display: none; }
+      #projectsTable tbody tr {
+        border-bottom: 1px solid var(--rule-strong);
+        padding: 8px 0;
+      }
+      #projectsTable tbody tr:last-child { border-bottom: none; }
+      #projectsTable tbody tr.is-hidden { display: none; }
+      #projectsTable tbody th,
+      #projectsTable tbody td {
+        border: 0;
+        padding: 5px 10px;
+      }
+      #projectsTable tbody th { color: var(--ink-1); }
+      #projectsTable tbody td {
+        display: grid;
+        grid-template-columns: minmax(88px, 30%) minmax(0, 1fr);
+        gap: 8px;
+      }
+      #projectsTable tbody td::before {
+        content: attr(data-label);
+        color: var(--ink-3);
+        font: 10px/1.5 var(--font-mono);
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+      }
+      .flagship-table-wrap { overflow: visible; }
+      .flagship-metrics,
+      .flagship-metrics tbody,
+      .flagship-metrics tr,
+      .flagship-metrics th,
+      .flagship-metrics td { display: block; width: 100%; }
+      .flagship-metrics thead { display: none; }
+      .flagship-metrics tbody tr { padding: 7px; border-bottom: 1px solid var(--rule); }
+      .flagship-metrics tbody tr:last-child { border-bottom: 0; }
+      .flagship-metrics tbody th,
+      .flagship-metrics tbody td { border: 0; padding: 3px 4px; }
+      .flagship-metrics tbody td::before {
+        content: attr(data-label) ": ";
+        color: var(--ink-3);
+        font-weight: 500;
+      }
+      .profile-drawer { margin-inline: 0; }
       .footer-col {
         padding: 0 16px;
       }
@@ -798,15 +992,16 @@
 
     @media (max-width: 480px) {
       .nav {
-        display: grid;
-        grid-template-columns: auto 1fr auto;
-        align-items: center;
-        gap: 12px 14px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
         padding: 12px 16px 10px;
       }
       .wordmark {
-        grid-area: 1 / 1;
-        justify-content: flex-start;
+        flex: 0 0 auto;
+        width: 100%;
+        justify-content: center;
         font-size: 13px;
         letter-spacing: 1.4px;
       }
@@ -815,14 +1010,11 @@
         height: 20px;
       }
       .nav-right {
-        display: contents;
-      }
-      .nav-right > .theme-toggle {
-        grid-area: 1 / 2;
-        justify-self: end;
-      }
-      .nav-right > .btn {
-        grid-area: 1 / 3;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+        gap: 10px 14px;
       }
       .nav-right .btn {
         letter-spacing: 1px;
@@ -836,12 +1028,15 @@
       .nav-links {
         letter-spacing: 1px;
         border-top: 1px solid var(--rule);
-        grid-area: 2 / 1 / auto / -1;
+        flex: 1 1 100%;
         padding-top: 10px;
+        width: 100%;
+        min-width: 0;
       }
       .nav-links a {
         text-align: center;
-        flex: auto;
+        flex: 1 1 auto;
+        min-width: 0;
         padding: 2px 4px;
       }
       .metric-value {

@@ -20,8 +20,12 @@ account:                      # printed as a comment at the top of index.html
 site:
   lang: "en"
   title: "Suriyadeepan Ramamoorthy — AI & ML Engineering Portfolio"
-  description: "Suriyadeepan Ramamoorthy — Senior AI & Machine Learning Engineer with 8 years of experience in LLM/RAG systems, agentic Text-to-SQL, MCP tooling, MLOps, and biomedical NLP."
-  fonts_stylesheet: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap"
+  description: "Senior AI and ML engineer with 9 years building end-to-end ML, NLP, and LLM systems across finance, healthcare, and generative media. Focused on hybrid RAG, agentic Text-to-SQL, evaluation, and cloud MLOps."
+  og_title: "Suriyadeepan Ramamoorthy — Proof-of-Work Hub"
+  og_description: "Selected AI/ML systems, evaluation evidence, research, and open-source engineering."
+  url: "https://suriyadeepan.github.io/portfolio/"
+  # TODO: Add a static preview image and set og_image once the approved asset is available.
+  fonts_stylesheet: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
   theme_storage_key: "sr-theme"        # localStorage key for the saved theme
 
 # ------------------------------------------------------------ design tokens --
@@ -97,9 +101,17 @@ nav:
 
 # -------------------------------------------------------------------- hero ---
 hero:
-  eyebrow: "Bengaluru, India · 8 Years · AI / ML / DS"
+  eyebrow: "Bengaluru, India · 9 Years · AI / ML / DS"
   title: "Suriyadeepan Ramamoorthy"
-  lede: "Senior AI & Machine Learning Engineer with 8 years building end-to-end ML, RAG, agentic Text-to-SQL, and cloud inference systems. Led ML teams of 4–7 across banking, generative media, and clinical NLP."
+  lede: "With 9 years building end-to-end ML, NLP, and LLM systems across finance, healthcare, and generative media, I take systems from research through production. My current focus is hybrid RAG, agentic Text-to-SQL, evaluation harnesses, and cloud/MLOps."
+  currently_building:
+    - { label: "speckit-lite", url: "https://github.com/suriyadeepan/speckit-lite" }
+    - { label: "vram8_bench · local-LLM benchmarking for 8 GB VRAM" }
+  actions:
+    - { label: "LinkedIn", url: "https://www.linkedin.com/in/suriyadeepanr/" }
+    - { label: "GitHub", url: "https://github.com/suriyadeepan" }
+    - { label: "Google Scholar", url: "https://scholar.google.com/citations?user=oKeMQ2UAAAAJ&hl=en" }
+    - { label: "Blog", url: "https://suriyadeepan.github.io" }
   resume:
     download:
       label: "Download Resume"
@@ -110,11 +122,11 @@ hero:
     file_size: "PDF · 95 KB"
   metrics_aria_label: "Key career highlights"
   metrics:
-    - { value: "43.7% → 85.0%", label: "Schema Recall@5 (Banking Text-to-SQL)" }
-    - { value: "72.92%",        label: "Hybrid + Rerank Recall@5 (nse-rag)" }
-    - { value: "7,591",         label: "Regulatory PDFs Indexed (36.8k chunks)" }
-    - { value: "7 Papers",      label: "Published ML Research (incl. Nature)" }
-  notice: "**Open to Senior AI Engineer, Senior MLE, and Senior Data Scientist roles** (India, UAE/Gulf, remote). Browse repositories on [github.com/suriyadeepan](https://github.com/suriyadeepan) or read write-ups at [suriyadeepan.github.io](https://suriyadeepan.github.io). Over a decade of research in ML and AI, with **100+ citations** — [Google Scholar](https://scholar.google.com/citations?user=oKeMQ2UAAAAJ&hl=en)."
+    - { value: "9 Years · Teams of 4–7", label: "End-to-end ML, NLP & LLM systems across finance, healthcare & generative media" }
+    - { value: "43.7% → 85.0% Recall@5", label: "Hybrid retrieval & eval harnesses (Mashreq Text-to-SQL & nse-rag)" }
+    - { value: "8x A100 · Self-Hosted 40B", label: "Distributed diffusion training & private Falcon-40B serving on Azure" }
+    - { value: "7 Papers · 100+ Citations", label: "Nature Scientific Reports, BioNLP, SciPy & PyCon India talks" }
+  notice: "**Open to Senior AI Engineer, Senior MLE, and Senior Data Scientist roles** (India, UAE/Gulf, remote). Browse repositories on [github.com/suriyadeepan](https://github.com/suriyadeepan) or read write-ups at [suriyadeepan.github.io](https://suriyadeepan.github.io). **Seven papers and 100+ citations** — [Google Scholar](https://scholar.google.com/citations?user=oKeMQ2UAAAAJ&hl=en)."
 
 # ---------------------------------------------------------------- sections ---
 # Each section has blocks of type: filterable_table | table | code | bullets
@@ -150,49 +162,49 @@ sections:
             - category: llm
               cells:
                 - { text: "nse-rag", url: "https://github.com/suriyadeepan/nse-rag", sub: "Dec 2025 – Present" }
-                - { tag: "LLM & RAG" }
+                - { tag: "Open Source" }
                 - "OpenAI, ChromaDB, BM25, RRF, Cohere Rerank"
                 - "7,591 PDFs (36,853 chunks). Recall@5: **43.75% → 72.92%**; MRR: **0.41 → 0.72**; 0.70 s hybrid latency; claim-level citation checks."
 
             - category: mlops
               cells:
                 - { text: "nse-mcp", url: "https://github.com/suriyadeepan/nse-mcp", sub: "Dec 2025 – Present" }
-                - { tag: "MLOps & Cloud" }
+                - { tag: "AWS Serverless" }
                 - "DuckDB, Parquet, MCP, AWS Lambda, S3, Terraform, Langfuse"
                 - "Typed MCP analytics server (`stdio` + HTTP) deployed on AWS Lambda with Terraform, IAM boundaries, and pytest verification."
 
             - category: llm
               cells:
                 - { text: "Banking Text-to-SQL", sub: "Mashreq · May – Dec 2025" }
-                - { tag: "LLM & RAG" }
+                - { tag: "Enterprise System" }
                 - "Python, SQL, Agno, BM25, Cohere Rerank, Langfuse"
                 - "Primary architect. Sample schema Recall@5: **43.7% → 85.0%**; MRR: **49.5% → 90.0%**. Multi-model routing with SQL validation."
 
             - category: ml
               cells:
                 - { text: "Liquidity / LCR Platform", sub: "Mashreq · Dec 2024 – Mar 2025" }
-                - { tag: "ML & GenAI" }
+                - { tag: "Enterprise System" }
                 - "Time-series, MLflow, SHAP, Streamlit, Docker"
-                - "Led 4-person team. Automated 30-day LCR forecasting and what-if dashboard, replacing manual spreadsheets (client pilot)."
+                - "Led 4-person team. Automated 30-day LCR forecasting and a what-if dashboard, replacing manual spreadsheets."
 
             - category: ml
               cells:
                 - { text: "Video & Lifestyle Diffusion", sub: "Moonvalley AI · Nov 2023 – Aug 2024" }
-                - { tag: "ML & GenAI" }
+                - { tag: "Enterprise System" }
                 - "PyTorch, Diffusers, Accelerate, 8×A100, PiXart, Hunyuan-DiT, ViT, FastAPI"
                 - "Trained text-to-video on WebVid-10M; fine-tuned product replacement pipelines with SD4Match + ViT; deployed real-time inference."
 
             - category: llm
               cells:
                 - { text: "Falcon-40B Retail Chatbot", sub: "Saama · Feb – Sep 2023" }
-                - { tag: "LLM & RAG" }
+                - { tag: "Enterprise System" }
                 - "Falcon-40B, Azure A100, LangChain, Flask, ReactJS"
-                - "Fine-tuned and self-hosted Falcon-40B on Azure (internal pilot), replacing an OpenAI API prototype for store DB reporting."
+                - "Fine-tuned and self-hosted Falcon-40B on Azure for private store DB reporting, replacing OpenAI API usage."
 
             - category: mlops
               cells:
                 - { text: "speckit-lite", url: "https://github.com/suriyadeepan/speckit-lite", sub: "Open Source" }
-                - { tag: "MLOps & Cloud" }
+                - { tag: "Open Source" }
                 - "Python CLI, Codex Skills, `AGENTS.md`"
                 - "Five Codex workflow skills (`plan`, `tasks`, `analyze`, `implement`, `converge`) with `AGENTS.md` for traceable spec-to-verification workflows."
 
@@ -221,7 +233,7 @@ sections:
           - cells:
               - "Sep 2017 – Sep 2023"
               - { text: "Lead ML Engineer / Data Scientist", bold: true, sub: "Saama Technologies (Chennai)" }
-              - "Self-hosted Falcon-40B chatbot (Feb–Sep 2023); ADE LSTM (**+21%** accuracy); RA risk model (**+8%**); on-prem Airflow/K8s CI/CD."
+              - "Self-hosted Falcon-40B chatbot (Feb – Sep 2023); ADE LSTM (**+21%** accuracy); RA risk model (**+8%**); on-prem Airflow/K8s CI/CD."
 
   - id: stack
     title: "Technical stack"
@@ -244,22 +256,9 @@ sections:
           - cells:
               - "Backend & Data"
               - "Python, SQL, FastAPI, Flask, Streamlit, DuckDB, PyArrow/Parquet, SQLAlchemy, pandas, PostgreSQL, MySQL, pytest"
-      - type: code
-        caption: "json · profile.spec"
-        content: |-
-          {
-            "name": "Suriyadeepan Ramamoorthy",
-            "location": "Bengaluru, India",
-            "experience_years": 8,
-            "focus": ["LLM & RAG", "Agentic Text-to-SQL", "MCP & MLOps", "Applied ML"],
-            "github": "https://github.com/suriyadeepan",
-            "linkedin": "https://www.linkedin.com/in/suriyadeepanr/",
-            "google_scholar": "https://scholar.google.com/citations?user=oKeMQ2UAAAAJ&hl=en",
-            "blog": "https://suriyadeepan.github.io"
-          }
-
   - id: research
     title: "Research & credentials"
+    tags: ["Published Research"]
     blocks:
       - type: table
         row_header: true
@@ -285,8 +284,102 @@ sections:
           - "**SFI PhD Fellowship (€118,200)** — ML-Labs, Dublin City University (Aug 2021 – Dec 2022); transitioned back to industry applied ML/LLM roles"
           - "**Employee of the Year 2018** — Saama Technologies"
 
+flagship_title: "Flagship systems"
+flagship_projects:
+  - title: "Banking Text-to-SQL / Agentic Analytics"
+    organization: "Synechron · Mashreq"
+    description: "Grounded analytics workflow combining schema retrieval, SQL validation, correction, and model routing."
+    architecture:
+      - "Business Query"
+      - "Hybrid Schema Retrieval (Dense + BM25 + Cohere Rerank)"
+      - "Disambiguation & Grounded SQL Gen"
+      - "Syntax / Schema / Execution Validation + Auto-Correction"
+      - "Multi-Model Fallback Routing + Langfuse"
+    metrics:
+      - { label: "Sample schema Recall@5", baseline: "43.7% · dense", result: "85.0% · hybrid + rerank", context: "Mashreq Text-to-SQL" }
+      - { label: "MRR", baseline: "49.5%", result: "90.0%", context: "Sample schema" }
+    artifact_caption: "Illustrative validation trace · parameterized schema placeholders"
+    artifact: |-
+      query: "show [measure] by [dimension]"
+      disambiguation: "Select grounded measure and dimension from retrieved schema"
+      sql: "SELECT <measure> FROM <grounded_table> GROUP BY <dimension>"
+      validation: syntax=pass · schema=pass · execution=pass
+      correction: unknown_column → locate schema mismatch → regenerate → revalidate
+
+  - title: "nse-rag: Hybrid Retrieval & Cited-Answer RAG"
+    organization: "Open Source"
+    url: "https://github.com/suriyadeepan/nse-rag"
+    repo_label: "github.com/suriyadeepan/nse-rag ↗"
+    description: "Cited-answer retrieval over a regulatory corpus with hybrid search, reranking, and claim-level citation checks."
+    architecture:
+      - "7,591 Regulatory PDFs (36,853 chunks)"
+      - "OpenAI Embeddings + ChromaDB · BM25"
+      - "Reciprocal Rank Fusion"
+      - "Cohere Rerank"
+      - "Claim-Level Citation Validator"
+    metrics:
+      - { label: "Recall@5", baseline: "43.75% · dense", result: "72.92% · hybrid + rerank", context: "24 labeled queries" }
+      - { label: "MRR", baseline: "0.41", result: "0.72", context: "24 labeled queries" }
+      - { label: "Average latency", baseline: "0.70 s · hybrid", result: "1.46 s · with rerank", context: "" }
+      - { label: "Generation cost", baseline: "—", result: "~$0.0007 / answer", context: "" }
+    artifact_caption: "Illustrative claim-verification output · citation fields shown as placeholders"
+    artifact: |-
+      claim: "[claim text]"
+      verdict: Needs review
+      citation: "<PDF title>, p. <page>"
+      date_check: flagged · source date differs from answer date
+      statuses: Supported | Unsupported | Needs review
+
+  - title: "nse-mcp: Serverless Market-Data MCP Server"
+    organization: "Open Source"
+    url: "https://github.com/suriyadeepan/nse-mcp"
+    repo_label: "github.com/suriyadeepan/nse-mcp ↗"
+    description: "Typed market-data tools over partitioned Parquet with local/remote parity checks and bounded results."
+    architecture:
+      - "S3 Partitioned Parquet"
+      - "DuckDB Analytics Layer (IST sessions)"
+      - "AWS Lambda Container (Auth Function URL)"
+      - "Typed MCP Tools (stdio / Streamable HTTP)"
+      - "Terraform + IAM + CloudWatch + pytest"
+    metrics:
+      - { label: "Output size", baseline: "—", result: "Bounded outputs", context: "Typed tools" }
+      - { label: "Errors", baseline: "—", result: "Stable error codes", context: "Explicit schema" }
+      - { label: "Missing values", baseline: "—", result: "Explicit handling", context: "Typed response" }
+      - { label: "Execution parity", baseline: "Local vs remote", result: "Parity checks", context: "stdio / HTTP" }
+    artifact_caption: "Illustrative typed tool response · schema fields, no market values"
+    artifact: |-
+      {
+        "ok": true,
+        "data": [],
+        "limit": "<bounded limit>",
+        "missing_values": {"fields": [], "policy": "explicit"},
+        "error": null
+      }
+
+writing:
+  title: "Writing & Technical Notes"
+  description: "Notes on retrieval, agentic analytics, and practical ML systems."
+  label: "Read the blog index ↗"
+  url: "https://suriyadeepan.github.io"
+  topics: ["Hybrid Retrieval", "Agentic Analytics", "ML Systems"]
+
+profile:
+  name: "Suriyadeepan Ramamoorthy"
+  location: "Bengaluru, India"
+  experience_years: 8
+  focus: ["Hybrid RAG", "Agentic Text-to-SQL", "Evaluation Harnesses", "Cloud/MLOps"]
+  github: "https://github.com/suriyadeepan"
+  linkedin: "https://www.linkedin.com/in/suriyadeepanr/"
+  google_scholar: "https://scholar.google.com/citations?user=oKeMQ2UAAAAJ&hl=en"
+  blog: "https://suriyadeepan.github.io"
+
 # ------------------------------------------------------------------ footer ---
 footer:
+  actions:
+    - { label: "LinkedIn", url: "https://www.linkedin.com/in/suriyadeepanr/" }
+    - { label: "GitHub", url: "https://github.com/suriyadeepan" }
+    - { label: "Google Scholar", url: "https://scholar.google.com/citations?user=oKeMQ2UAAAAJ&hl=en" }
+    - { label: "Blog", url: "https://suriyadeepan.github.io" }
   columns:
     - heading: "Sections"
       items:

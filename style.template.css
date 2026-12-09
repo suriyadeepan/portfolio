@@ -971,6 +971,7 @@
         color: var(--ink-3);
         font-weight: 500;
       }
+      .flagship-metrics tbody td:empty { display: none; }
       .profile-drawer { margin-inline: 0; }
       .footer-col {
         padding: 0 16px;

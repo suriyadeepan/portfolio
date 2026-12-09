@@ -2,6 +2,7 @@ import html
 import re
 import struct
 import unittest
+from copy import deepcopy
 from pathlib import Path
 
 import yaml
@@ -33,13 +34,71 @@ class PortfolioBuildTests(unittest.TestCase):
         for evidence in (
             "8+ Years · Teams of 4–7", "43.7% · dense", "85.0% · hybrid + rerank", "49.5%", "90.0%",
             "43.75% · dense", "72.92% · hybrid + rerank", "0.70 s · hybrid",
-            "1.46 s · with rerank", "~$0.0007 / answer", "Bounded outputs",
-            "Stable error codes", "Explicit handling", "Parity checks",
-            "Supported | Unsupported | Needs review", "date_check: flagged",
-            "unknown_column", "missing_values", "id=\"writing\"",
+            "1.46 s · with rerank", "~$0.0007 / answer", "24 labeled queries",
+            "stable analytics error codes",
+            "Excl. rerank & hosting", "Python ≥3.15 project; Lambda image uses Python 3.14",
+            "DuckDB over S3-partitioned Parquet; IST sessions", "Terraform · Lambda · Function URL · IAM · CloudWatch",
+            "pytest · local/remote parity checks", "Needs review", "cbe480f0ca976c14",
+            "June 06, 2026", "November 21, 2026", "date_check:", "flagged: true",
+            "posted_date", "posted_at", "Repository MCP test response",
+            '"indicator_status": {"SMA": "no_data"}', '"returned_count": 0', "id=\"writing\"",
             "Writing & Technical Notes", "Read the blog index",
         ):
             self.assertIn(evidence, decoded)
+        self.assertNotIn("[claim text]", self.html)
+        self.assertNotIn("<grounded_table>", self.html)
+
+    def test_flagship_renderer_supports_metric_and_spec_tables(self):
+        mcp = self.config["flagship_projects"][2]
+        rendered_specs = portfolio_build.render_flagship(mcp)
+        self.assertIn("<th scope=\"col\">Measure</th><th scope=\"col\">Spec</th><th scope=\"col\">Context</th>", rendered_specs)
+        self.assertNotIn('data-label="Baseline"', rendered_specs)
+
+        inferred = deepcopy(mcp)
+        inferred.pop("metrics_mode")
+        inferred["metrics"] = [{"label": "Rows", "spec": "maximum 30", "context": ""}]
+        rendered_inferred = portfolio_build.render_flagship(inferred)
+        self.assertIn('data-label="Spec">maximum 30</td>', rendered_inferred)
+        self.assertIn('<td data-label="Context"></td>', rendered_inferred)
+        self.assertIn(".flagship-metrics tbody td:empty { display: none; }", self.html)
+        self.assertIn('<th scope="col">Baseline</th><th scope="col">Result</th>', self.html)
+
+    def test_banner_omits_empty_account_fields_and_section_comments_escape_after_uppercase(self):
+        self.assertNotIn("Account :", self.html)
+        self.assertNotIn("Email :", self.html)
+        self.assertIn("<!-- SECTION: RESEARCH &amp; CREDENTIALS -->", self.html)
+        self.assertNotRegex(self.html, r"<!-- SECTION:[^>]*&AMP;")
+        self.assertNotIn("&AMP;", self.html)
+
+    def test_content_deduplication_copy_and_resume_metadata(self):
+        self.assertEqual(self.config["site"]["og_title"], "Suriyadeepan Ramamoorthy — Senior AI & ML Engineer")
+        self.assertEqual(self.config["hero"]["notice"], "**Open to Senior AI Engineer, Senior MLE, and Senior Data Scientist roles** (India, UAE/Gulf, remote). Connect on [LinkedIn](https://www.linkedin.com/in/suriyadeepanr/).")
+        self.assertNotIn("actions", self.config["footer"])
+        self.assertEqual(self.config["nav"]["links"][0], {"label": "Flagships", "href": "#flagships"})
+        self.assertEqual(self.config["footer"]["columns"][0]["items"][0], {"label": "Flagships", "url": "#flagships"})
+        self.assertEqual(self.config["hero"]["resume"]["view"]["href"], "https://docs.google.com/document/d/1EiOhIv953u_bVRiAPDSXAtXX4xRbG2alj6A1emlqNAs/preview")
+        self.assertEqual(self.config["hero"]["resume"]["download"]["href"], "https://github.com/suriyadeepan/portfolio/raw/refs/heads/main/resume/SuriyadeepanRamamoorthy-Resume.pdf")
+        pdf_path = ROOT / "resume/SuriyadeepanRamamoorthy-Resume.pdf"
+        expected_size = round(pdf_path.stat().st_size / 1024)
+        self.assertEqual(self.config["hero"]["resume"]["file_size"], f"PDF · {expected_size} KB")
+        self.assertEqual(self.html.count('class="action-bar '), 1)
+        self.assertNotIn('class="action-bar footer-action-bar"', self.html)
+        self.assertIn("Independent AI Engineer", self.content_text)
+        self.assertIn("Open-Source & Applied AI Systems", self.content_text)
+        self.assertIn("Banking Text-to-SQL analytics system", self.content_text)
+        self.assertIn("agent orchestration, tool calling", self.content_text)
+        self.assertIn("guardrails", self.content_text)
+        self.assertIn("Apache Airflow", self.content_text)
+        self.assertIn("Detecting Parking Spaces in a Parcel using Satellite Images", self.content_text)
+        research = self.html[self.html.index('<section class="sec" id="research">'):]
+        research = research[:research.index("</section>")]
+        self.assertEqual(research.count("<em>"), 7)
+        self.assertNotIn("PhD Fellowship", self.content_text)
+        self.assertNotIn("PhD Fellowship", self.html)
+        self.assertNotIn("8×A100", self.content_text)
+        self.assertNotIn("PiXart", self.content_text + self.html)
+        self.assertNotIn("pilot", (self.content_text + self.html).lower())
+        self.assertIn("property=\"og:title\" content=\"Suriyadeepan Ramamoorthy — Senior AI &amp; ML Engineer\"", self.html)
 
     def test_accessible_filters_and_mobile_table_labels_remain(self):
         self.assertIn('role="group" aria-label="Filter projects by category"', self.html)
@@ -62,7 +121,7 @@ class PortfolioBuildTests(unittest.TestCase):
         self.assertIn('property="og:type" content="website"', self.html)
         self.assertIn('name="twitter:card" content="summary_large_image"', self.html)
         self.assertIn('property="og:image" content="https://suriyadeepan.github.io/portfolio/images/social.png"', self.html)
-        self.assertEqual(self.html.count('class="action-bar '), 2)
+        self.assertEqual(self.html.count('class="action-bar '), 1)
         self.assertIn('class="tag">Published Research</span>', self.html)
         png = (ROOT / "images/social.png").read_bytes()
         self.assertEqual(png[:8], b"\x89PNG\r\n\x1a\n")
@@ -101,6 +160,21 @@ class PortfolioBuildTests(unittest.TestCase):
                 self.assertGreaterEqual(contrast(palette[token], palette["bg"]), 4.5, (mode, token))
 
         css = (ROOT / "style.template.css").read_text(encoding="utf-8")
+        self.assertEqual(self.config["theme"]["font_mono"], '"JetBrains Mono", ui-monospace, monospace')
+        self.assertEqual(self.config["theme"]["font_display"], '"Courier New", Courier, monospace')
+        self.assertEqual(self.config["site"]["fonts_stylesheet"], "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap")
+        self.assertEqual(self.config["site"]["og_image"], "https://suriyadeepan.github.io/portfolio/images/social.png")
+        font_family_rules = [line.strip() for line in css.splitlines() if "font-family:" in line]
+        self.assertEqual(font_family_rules, [
+            "font-family: var(--font-mono);",
+            "font-family: var(--font-display);",
+            "font-family: var(--font-display);",
+            "font-family: var(--font-mono);",
+            "font-family: var(--font-display);",
+            "font-family: var(--font-display);",
+            "font-family: var(--font-mono);",
+            "font-family: var(--font-mono);",
+        ])
         for selector in (".flagship-card", ".flow-step", ".profile-drawer", "#projectsTable tbody td::before"):
             self.assertIn(selector, css)
         self.assertIn("border-radius: 0", css)

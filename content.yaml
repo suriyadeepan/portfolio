@@ -21,7 +21,7 @@ site:
   lang: "en"
   title: "Suriyadeepan Ramamoorthy — AI & ML Engineering Portfolio"
   description: "Senior AI and ML engineer with 8+ years building end-to-end ML, NLP, and LLM systems across finance, healthcare, and generative media. Focused on hybrid RAG, agentic Text-to-SQL, evaluation, and cloud MLOps."
-  og_title: "Suriyadeepan Ramamoorthy — Proof-of-Work Hub"
+  og_title: "Suriyadeepan Ramamoorthy — Senior AI & ML Engineer"
   og_description: "Selected AI/ML systems, evaluation evidence, research, and open-source engineering."
   url: "https://suriyadeepan.github.io/portfolio/"
   og_image: "https://suriyadeepan.github.io/portfolio/images/social.png"
@@ -84,6 +84,7 @@ brand:
 nav:
   aria_label: "Primary navigation"
   links:
+    - { label: "Flagships",   href: "#flagships" }
     - { label: "Projects",   href: "#projects" }
     - { label: "Experience", href: "#experience" }
     - { label: "Stack",      href: "#stack" }
@@ -118,7 +119,7 @@ hero:
       href: "https://github.com/suriyadeepan/portfolio/raw/refs/heads/main/resume/SuriyadeepanRamamoorthy-Resume.pdf"
     view:
       label: "View Resume"
-      href: "https://docs.google.com/document/d/1EiOhIv953u_bVRiAPDSXAtXX4xRbG2alj6A1emlqNAs/edit?usp=sharing"
+      href: "https://docs.google.com/document/d/1EiOhIv953u_bVRiAPDSXAtXX4xRbG2alj6A1emlqNAs/preview"
     file_size: "PDF · 95 KB"
   metrics_aria_label: "Key career highlights"
   metrics:
@@ -126,7 +127,7 @@ hero:
     - { value: "43.7% → 85.0% Recall@5", label: "Hybrid retrieval & eval harnesses (Mashreq Text-to-SQL & nse-rag)" }
     - { value: "8x A100 · Self-Hosted 40B", label: "Distributed diffusion training & private Falcon-40B serving on Azure" }
     - { value: "7 Papers · 100+ Citations", label: "Nature Scientific Reports, BioNLP, SciPy & PyCon India talks" }
-  notice: "**Open to Senior AI Engineer, Senior MLE, and Senior Data Scientist roles** (India, UAE/Gulf, remote). Browse repositories on [github.com/suriyadeepan](https://github.com/suriyadeepan) or read write-ups at [suriyadeepan.github.io](https://suriyadeepan.github.io). **Seven papers and 100+ citations** — [Google Scholar](https://scholar.google.com/citations?user=oKeMQ2UAAAAJ&hl=en)."
+  notice: "**Open to Senior AI Engineer, Senior MLE, and Senior Data Scientist roles** (India, UAE/Gulf, remote). Connect on [LinkedIn](https://www.linkedin.com/in/suriyadeepanr/)."
 
 # ---------------------------------------------------------------- sections ---
 # Each section has blocks of type: filterable_table | table | code | bullets
@@ -191,7 +192,7 @@ sections:
               cells:
                 - { text: "Video & Lifestyle Diffusion", sub: "Moonvalley AI · Nov 2023 – Aug 2024" }
                 - { tag: "Enterprise System" }
-                - "PyTorch, Diffusers, Accelerate, 8×A100, PiXart, Hunyuan-DiT, ViT, FastAPI"
+                - "PyTorch, Diffusers, Accelerate, 8x A100, PixArt, Hunyuan-DiT, ViT, FastAPI"
                 - "Trained text-to-video on WebVid-10M; fine-tuned product replacement pipelines with SD4Match + ViT; deployed real-time inference."
 
             - category: llm
@@ -220,16 +221,16 @@ sections:
         rows:
           - cells:
               - "Dec 2025 – Present"
-              - { text: "Independent AI Engineering", bold: true, sub: "Personal Projects" }
+              - { text: "Independent AI Engineer", bold: true, sub: "Open-Source & Applied AI Systems" }
               - "Built `nse-rag` (evaluated hybrid RAG), `nse-mcp` (AWS Lambda + Terraform MCP server), and `speckit-lite`."
           - cells:
               - "Oct 2024 – Dec 2025"
               - { text: "Lead, Technology (Tech Lead, ML)", bold: true, sub: "Synechron Technologies" }
-              - "Architected Mashreq Banking Text-to-SQL pilot and led 4-person team on 30-day LCR forecasting platform."
+              - "Architected Mashreq Banking Text-to-SQL analytics system and led 4-person team on 30-day LCR forecasting platform."
           - cells:
               - "Nov 2023 – Aug 2024"
               - { text: "Senior ML Engineer / Data Scientist", bold: true, sub: "Moonvalley AI (Remote)" }
-              - "Distributed 8×A100 text-to-video training (WebVid-10M) and Shopify lifestyle image generation pipelines."
+              - "Distributed 8x A100 text-to-video training (WebVid-10M) and Shopify lifestyle image generation pipelines."
           - cells:
               - "Sep 2017 – Sep 2023"
               - { text: "Lead ML Engineer / Data Scientist", bold: true, sub: "Saama Technologies (Chennai)" }
@@ -246,10 +247,10 @@ sections:
         rows:
           - cells:
               - "LLMs, RAG & Agents"
-              - "Hybrid search (Dense + BM25 + RRF), Cohere Rerank, ChromaDB, FAISS, LangChain, Agno, MCP, Text-to-SQL, Guardrails, Recall@k/MRR eval, Falcon-40B"
+              - "Hybrid search (Dense + BM25 + RRF), Cohere Rerank, ChromaDB, FAISS, LangChain, Agno, agent orchestration, tool calling, MCP, Text-to-SQL, guardrails, Recall@k/MRR eval, Falcon-40B"
           - cells:
               - "MLOps & Cloud"
-              - "AWS (Lambda, S3, SageMaker, IAM, CloudWatch), Azure A100, Terraform, Docker, Kubernetes, Airflow, GitHub Actions, MLflow, Langfuse, W&B"
+              - "AWS (Lambda, S3, SageMaker, IAM, CloudWatch), Azure A100, Terraform, Docker, Kubernetes, Apache Airflow, GitHub Actions, MLflow, Langfuse, W&B"
           - cells:
               - "ML & Deep Learning"
               - "PyTorch, TensorFlow, Hugging Face (Diffusers, Accelerate), Multi-GPU training, Diffusion models, ViT, Time-series, SHAP, scikit-learn"
@@ -274,14 +275,13 @@ sections:
               - "*Bayesian Optimization of Bose-Einstein Condensates* — **Nature Scientific Reports 11**"
           - cells:
               - "2019"
-              - "*Pre-trained BioBERT with Attention Visualisation for Medical NLI* — BioNLP / MEDIQA 2019; Talks at **SciPy 2019** (Austin) & **PyCon India 2019** (Chennai)"
+              - "*Pre-trained BioBERT with Attention Visualisation for Medical NLI* — BioNLP / MEDIQA 2019; *Detecting Parking Spaces in a Parcel using Satellite Images* — `arXiv:1909.05624`; Talks at **SciPy 2019** (Austin) & **PyCon India 2019** (Chennai)"
           - cells:
               - "2018"
               - "*An Attentive Sequence Model for Adverse Drug Event Extraction* — `arXiv:1801.00625`; *Compositional Attention Networks for QA* — `arXiv:1810.12698`"
       - type: bullets
         items:
           - "**M.S., Software Systems** — BITS Pilani, Goa (2015) · **B.Tech., Electronics & Instrumentation** — Pondicherry Engineering College (2013)"
-          - "**SFI PhD Fellowship (€118,200)** — ML-Labs, Dublin City University (Aug 2021 – Dec 2022); transitioned back to industry applied ML/LLM roles"
           - "**Employee of the Year 2018** — Saama Technologies"
 
 flagship_title: "Flagship systems"
@@ -298,13 +298,37 @@ flagship_projects:
     metrics:
       - { label: "Sample schema Recall@5", baseline: "43.7% · dense", result: "85.0% · hybrid + rerank", context: "Mashreq Text-to-SQL" }
       - { label: "MRR", baseline: "49.5%", result: "90.0%", context: "Sample schema" }
-    artifact_caption: "Illustrative validation trace · parameterized schema placeholders"
+    artifact_caption: "Synthetic banking schema · validation & auto-correction trace"
     artifact: |-
-      query: "show [measure] by [dimension]"
-      disambiguation: "Select grounded measure and dimension from retrieved schema"
-      sql: "SELECT <measure> FROM <grounded_table> GROUP BY <dimension>"
-      validation: syntax=pass · schema=pass · execution=pass
-      correction: unknown_column → locate schema mismatch → regenerate → revalidate
+      query: "Show monthly net deposits by branch for Q1 2025."
+      disambiguation:
+        measure: "net deposits = credits − debits"
+        dimension: "branch name"
+        period: "2025-01-01 ≤ posted_at < 2025-04-01"
+      initial_sql: |
+        SELECT b.branch_name, DATE_TRUNC('month', t.posted_date) AS month,
+               SUM(t.amount) AS net_deposits
+        FROM account_transactions t
+        JOIN accounts a ON a.account_id = t.account_id
+        JOIN branches b ON b.branch_id = a.branch_id
+        WHERE t.posted_date >= DATE '2025-01-01'
+          AND t.posted_date < DATE '2025-04-01'
+        GROUP BY b.branch_name, DATE_TRUNC('month', t.posted_date)
+      validation: "schema error · column posted_date not found"
+      correction: "catalog maps transaction time to posted_at; regenerate SQL"
+      validated_sql: |
+        SELECT b.branch_name,
+               DATE_TRUNC('month', t.posted_at) AS month,
+               SUM(CASE WHEN t.direction = 'credit' THEN t.amount
+                        WHEN t.direction = 'debit' THEN -t.amount
+                        ELSE 0 END) AS net_deposits
+        FROM account_transactions t
+        JOIN accounts a ON a.account_id = t.account_id
+        JOIN branches b ON b.branch_id = a.branch_id
+        WHERE t.posted_at >= DATE '2025-01-01'
+          AND t.posted_at < DATE '2025-04-01'
+        GROUP BY b.branch_name, DATE_TRUNC('month', t.posted_at)
+      revalidation: "syntax=pass · schema=pass · execution=pass"
 
   - title: "nse-rag: Hybrid Retrieval & Cited-Answer RAG"
     organization: "Open Source"
@@ -320,40 +344,44 @@ flagship_projects:
     metrics:
       - { label: "Recall@5", baseline: "43.75% · dense", result: "72.92% · hybrid + rerank", context: "24 labeled queries" }
       - { label: "MRR", baseline: "0.41", result: "0.72", context: "24 labeled queries" }
-      - { label: "Average latency", baseline: "0.70 s · hybrid", result: "1.46 s · with rerank", context: "" }
-      - { label: "Generation cost", baseline: "—", result: "~$0.0007 / answer", context: "" }
-    artifact_caption: "Illustrative claim-verification output · citation fields shown as placeholders"
+      - { label: "Average latency", baseline: "0.70 s · hybrid", result: "1.46 s · with rerank", context: "24 labeled queries" }
+      - { label: "Generation cost", baseline: "—", result: "~$0.0007 / answer", context: "Excl. rerank & hosting" }
+    artifact_caption: "Repository claim-validation example · date mismatch flagged"
     artifact: |-
-      claim: "[claim text]"
-      verdict: Needs review
-      citation: "<PDF title>, p. <page>"
-      date_check: flagged · source date differs from answer date
-      statuses: Supported | Unsupported | Needs review
+      claim: "Trades during the November 21, 2026 SLBM mock session do not create any fund pay-in or pay-out obligations."
+      status: "Needs review"
+      citation:
+        circular_id: "cbe480f0ca976c14"
+        pdf_page: 3
+        title: "Mock Trading Session in SLBM on Saturday, June 06, 2026 - No New Version Release"
+      date_check:
+        flagged: true
+        reason: "Cited notice names June 6, 2026, not November 21, 2026."
 
   - title: "nse-mcp: Serverless Market-Data MCP Server"
     organization: "Open Source"
     url: "https://github.com/suriyadeepan/nse-mcp"
     repo_label: "github.com/suriyadeepan/nse-mcp ↗"
-    description: "Typed market-data tools over partitioned Parquet with local/remote parity checks and bounded results."
+    description: "Typed market-data tools over partitioned Parquet with bounded results, stable analytics error codes, structured no-data responses, and local/remote parity checks."
     architecture:
       - "S3 Partitioned Parquet"
       - "DuckDB Analytics Layer (IST sessions)"
       - "AWS Lambda Container (Auth Function URL)"
       - "Typed MCP Tools (stdio / Streamable HTTP)"
       - "Terraform + IAM + CloudWatch + pytest"
+    metrics_mode: "specs"
     metrics:
-      - { label: "Output size", baseline: "—", result: "Bounded outputs", context: "Typed tools" }
-      - { label: "Errors", baseline: "—", result: "Stable error codes", context: "Explicit schema" }
-      - { label: "Missing values", baseline: "—", result: "Explicit handling", context: "Typed response" }
-      - { label: "Execution parity", baseline: "Local vs remote", result: "Parity checks", context: "stdio / HTTP" }
-    artifact_caption: "Illustrative typed tool response · schema fields, no market values"
+      - { label: "Runtime", spec: "Python ≥3.15 project; Lambda image uses Python 3.14", context: "pyproject.toml · Dockerfile.lambda" }
+      - { label: "Query engine", spec: "DuckDB over S3-partitioned Parquet; IST sessions", context: "src/server/" }
+      - { label: "Provisioning", spec: "Terraform · Lambda · Function URL · IAM · CloudWatch", context: "terraform/" }
+      - { label: "Verification", spec: "pytest · local/remote parity checks", context: "tests/ · verify_remote_analytics.py" }
+    artifact_caption: "Repository MCP test response · bounded empty result with explicit no-data status"
     artifact: |-
       {
-        "ok": true,
-        "data": [],
-        "limit": "<bounded limit>",
-        "missing_values": {"fields": [], "policy": "explicit"},
-        "error": null
+        "values": [],
+        "indicator_parameters": {"SMA": {"period": 14}},
+        "indicator_status": {"SMA": "no_data"},
+        "returned_count": 0
       }
 
 writing:
@@ -375,14 +403,10 @@ profile:
 
 # ------------------------------------------------------------------ footer ---
 footer:
-  actions:
-    - { label: "LinkedIn", url: "https://www.linkedin.com/in/suriyadeepanr/" }
-    - { label: "GitHub", url: "https://github.com/suriyadeepan" }
-    - { label: "Google Scholar", url: "https://scholar.google.com/citations?user=oKeMQ2UAAAAJ&hl=en" }
-    - { label: "Blog", url: "https://suriyadeepan.github.io" }
   columns:
     - heading: "Sections"
       items:
+        - { label: "Flagships",  url: "#flagships" }
         - { label: "Projects",   url: "#projects" }
         - { label: "Experience", url: "#experience" }
         - { label: "Stack",      url: "#stack" }

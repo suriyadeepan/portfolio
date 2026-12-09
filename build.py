@@ -188,7 +188,9 @@ def render_table(table, indent, filterable=False):
         cells = []
         for i, cell in enumerate(row["cells"]):
             tag = "th" if (i == 0 and table.get("row_header")) else "td"
-            cells.append(f"{pad}      <{tag}>{render_cell(cell)}</{tag}>")
+            label = attr(table["columns"][i]["label"])
+            data_label = f' data-label="{label}"' if tag == "td" else ""
+            cells.append(f"{pad}      <{tag}{data_label}>{render_cell(cell)}</{tag}>")
         rows.append(f"{pad}    <tr{cat}>\n" + "\n".join(cells) + f"\n{pad}    </tr>")
     return (
         f'{pad}<div class="table-wrap">\n'
@@ -238,6 +240,84 @@ def render_block(block):
         return f'      <ul class="cred-list">\n{items}\n      </ul>'
 
     raise ValueError(f"Unknown block type: {kind!r}")
+
+
+def render_actions(items, class_name="action-bar"):
+    links = "\n".join(
+        "        " + link(item["url"], rich(item["label"])) for item in items
+    )
+    return f'<nav class="{attr(class_name)}" aria-label="Professional links">\n{links}\n      </nav>'
+
+
+def render_flagship(project):
+    repo = link(project["url"], rich(project["repo_label"]), "flagship-repo") if project.get("url") else ""
+    repo_html = f"          {repo}\n" if repo else ""
+    steps = "\n".join(
+        f'          <li class="flow-step">{rich(step)}</li>' for step in project["architecture"]
+    )
+    specs_mode = project.get("metrics_mode") == "specs" or all(
+        "baseline" not in metric for metric in project["metrics"]
+    )
+    if specs_mode:
+        metric_headers = '<th scope="col">Measure</th><th scope="col">Spec</th><th scope="col">Context</th>'
+        metrics = "\n".join(
+            "            <tr>"
+            f'<th scope="row">{rich(metric["label"])}</th>'
+            f'<td data-label="Spec">{rich(metric.get("spec", ""))}</td>'
+            f'<td data-label="Context">{rich(metric.get("context", ""))}</td>'
+            "</tr>"
+            for metric in project["metrics"]
+        )
+    else:
+        metric_headers = '<th scope="col">Measure</th><th scope="col">Baseline</th><th scope="col">Result</th><th scope="col">Context</th>'
+        metrics = "\n".join(
+            "            <tr>"
+            f'<th scope="row">{rich(metric["label"])}</th>'
+            f'<td data-label="Baseline">{rich(metric.get("baseline", ""))}</td>'
+            f'<td data-label="Result">{rich(metric.get("result", ""))}</td>'
+            f'<td data-label="Context">{rich(metric.get("context", ""))}</td>'
+            "</tr>"
+            for metric in project["metrics"]
+        )
+    return f'''      <article class="flagship-card">
+        <header class="flagship-head">
+          <div><h3>{rich(project["title"])}</h3><p class="flagship-meta">{rich(project["organization"])}</p></div>
+{repo_html}        </header>
+        <p class="flagship-description">{rich(project["description"])}</p>
+        <h4>Architecture</h4>
+        <ol class="architecture-flow">{steps}
+        </ol>
+        <div class="flagship-table-wrap">
+          <table class="flagship-metrics">
+            <thead><tr>{metric_headers}</tr></thead>
+            <tbody>{metrics}
+            </tbody>
+          </table>
+        </div>
+        <figure class="artifact">
+          <figcaption>{rich(project["artifact_caption"])}</figcaption>
+          <pre><code>{esc(project["artifact"])}</code></pre>
+        </figure>
+      </article>'''
+
+
+def render_writing(writing):
+    topics = " ".join(f'<span class="tag">{rich(tag)}</span>' for tag in writing["topics"])
+    return f'''    <section class="sec writing-strip" id="writing">
+      <h2>{rich(writing["title"])}</h2>
+      <div class="writing-content">
+        <p>{rich(writing["description"])}</p>
+        <p>{link(writing["url"], rich(writing["label"]))}</p>
+        <div class="writing-topics" aria-label="Writing topics">{topics}</div>
+      </div>
+    </section>'''
+
+
+def render_profile(profile):
+    return f'''    <details class="profile-drawer">
+      <summary><span>profile.json</span><span class="profile-hint">Technical profile</span></summary>
+      <pre><code>{esc(json.dumps(profile, indent=2, ensure_ascii=False))}</code></pre>
+    </details>'''
 
 
 def render_footer_item(item):
@@ -300,15 +380,43 @@ def build(cfg, css_template):
         '      </div>'
         if resume else ""
     )
+    actions_html = render_actions(hero.get("actions", []), "action-bar hero-action-bar")
+    current = hero.get("currently_building", [])
+    current_html = (
+        '<p class="currently-building"><span class="ui-label">Currently building</span> '
+        + " · ".join(
+            link(item["url"], rich(item["label"])) if item.get("url") else rich(item["label"])
+            for item in current
+        )
+        + "</p>"
+        if current else ""
+    )
+    flagship_html = "\n".join(render_flagship(p) for p in cfg.get("flagship_projects", []))
+    flagship_section = (
+        f'''    <section class="sec flagship-section" id="flagships">
+      <h2>{rich(cfg.get("flagship_title", "Flagship systems"))}</h2>
+      <div class="flagship-list">
+{flagship_html}
+      </div>
+    </section>'''
+        if flagship_html else ""
+    )
 
     # ---- sections ----
     sections = []
     for s in cfg["sections"]:
         blocks = "\n\n".join(render_block(b) for b in s["blocks"])
+        section_tags = " ".join(
+            f'<span class="tag">{rich(tag)}</span>' for tag in s.get("tags", [])
+        )
+        section_tags_html = (
+            f'\n      <div class="section-tags" aria-label="Section tags">{section_tags}</div>'
+            if section_tags else ""
+        )
         sections.append(
-            f'    <!-- SECTION: {esc(s["title"]).upper()} -->\n'
+            f'    <!-- SECTION: {esc(s["title"].upper())} -->\n'
             f'    <section class="sec" id="{attr(s["id"])}">\n'
-            f'      <h2>{rich(s["title"])}</h2>\n\n{blocks}\n    </section>'
+            f'      <h2>{rich(s["title"])}</h2>{section_tags_html}\n\n{blocks}\n    </section>'
         )
 
     # ---- footer ----
@@ -333,13 +441,16 @@ def build(cfg, css_template):
         }
     ).replace("</", "<\\/")
 
-    banner = (
-        "<!--\n"
-        f"  Account : {esc(acct.get('name') or '')}\n"
-        f"  Email   : {esc(acct.get('email') or '')}\n"
-        "  Generated by build.py from content.yaml — edit the YAML, not this file.\n"
-        "-->\n"
-    )
+    banner_lines = ["<!--"]
+    for key, label in (("name", "Account"), ("email", "Email")):
+        value = acct.get(key)
+        if value and str(value).strip():
+            banner_lines.append(f"  {label} : {esc(str(value).strip())}")
+    banner_lines.extend((
+        "  Generated by build.py from content.yaml — edit the YAML, not this file.",
+        "-->",
+    ))
+    banner = "\n".join(banner_lines) + "\n"
 
     return f"""<!DOCTYPE html>
 {banner}<html lang="{attr(site['lang'])}">
@@ -348,6 +459,12 @@ def build(cfg, css_template):
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{esc(site['title'])}</title>
   <meta name="description" content="{attr(site['description'])}" />
+  <meta property="og:title" content="{attr(site.get('og_title', site['title']))}" />
+  <meta property="og:description" content="{attr(site.get('og_description', site['description']))}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="{attr(site.get('url', ''))}" />
+  {f'<meta property="og:image" content="{attr(site["og_image"])}" />' if site.get('og_image') else '<!-- TODO: Add a static preview image and set site.og_image. -->'}
+  <meta name="twitter:card" content="summary_large_image" />
 
   <!-- Inline SVG favicon built from the light/dark theme colours in content.yaml -->
   <link rel="icon" type="image/svg+xml" href="{favicon_href(cfg)}" />
@@ -409,7 +526,9 @@ def build(cfg, css_template):
       <p class="lede">
         {rich(hero['lede'])}
       </p>
+{current_html}
 {resume_html}
+{actions_html}
 
       <div class="metrics-strip" aria-label="{attr(hero['metrics_aria_label'])}">
 {metrics}
@@ -420,7 +539,11 @@ def build(cfg, css_template):
       </div>
     </header>
 
+{flagship_section}
+
 {chr(10).join(chr(10) + s + chr(10) for s in sections).strip(chr(10))}
+{chr(10) + render_writing(cfg['writing']) if cfg.get('writing') else ''}
+{chr(10) + render_profile(cfg['profile']) if cfg.get('profile') else ''}
 
   </main>
 
@@ -435,6 +558,7 @@ def build(cfg, css_template):
       <div class="footer-cols">
 {chr(10).join(cols)}
       </div>
+{render_actions(cfg['footer'].get('actions', []), 'action-bar footer-action-bar') if cfg['footer'].get('actions') else ''}
     </div>
 
     <div class="footer-copy">{esc(cfg['footer']['copyright'])}</div>

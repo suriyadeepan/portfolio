@@ -4,7 +4,7 @@
 
 - **P001.1** Extend `content.yaml` with the revised facts, action links, metrics, active work, three flagship systems, neutral tags, writing index, and JSON profile data in its lower-page location. Requirements: R001–R005.
 - **P001.2** Extend `build.py` with structured renderers for action links, flagship architecture/evaluation/artifact blocks, writing notes, and the collapsed profile drawer. Preserve safe escaping, accessible labels, and external-link behavior. Requirements: R001.1–R001.2, R002–R004.
-- **P001.3** Extend `style.template.css` with prose/sans typography and zero-radius responsive styles for cards, flows, tables, details, and writing strip while reusing existing tokens and theme system. Requirements: R001.2, R004.5–R004.9.
+- **P001.3** Extend `style.template.css` with zero-radius responsive styles for cards, flows, tables, details, and writing strip while retaining the original JetBrains Mono body/UI and Courier New display typography. Requirements: R001.2, R004.5–R004.9.
 - **P001.4** Regenerate `index.html` using `build.py`; treat generated HTML as output, not an independent source. Requirements: R001.1, R005.1.
 - **P001.5** No new runtime or deployment dependency is planned. Keep project status in the canonical TODO; record implementation history/evidence in the journal once execution begins.
 
@@ -59,3 +59,7 @@
 - **P007.1** Apply the latest user direction that 8+ years is the authoritative experience wording across content, SEO description, profile JSON, and metrics. Requirements: R002.1, R002.2, R002.5.
 - **P007.2** Set `site.og_image` to the hosted URL for the supplied social preview and regenerate `index.html`. Requirements: R004.8, R005.1–R005.2.
 - **P007.3** Update regression checks and record the changed source-of-truth decision. Requirements: R005.2, R005.4.
+
+## P008. Restore original typography
+
+- **P008.1** Remove Inter from the Google Fonts stylesheet and CSS overrides; retain JetBrains Mono for body/UI and Courier New for display. Regenerate the static page and verify typography references. Requirement: R004.6.

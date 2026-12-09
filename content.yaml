@@ -25,7 +25,7 @@ site:
   og_description: "Selected AI/ML systems, evaluation evidence, research, and open-source engineering."
   url: "https://suriyadeepan.github.io/portfolio/"
   og_image: "https://suriyadeepan.github.io/portfolio/images/social.png"
-  fonts_stylesheet: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+  fonts_stylesheet: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap"
   theme_storage_key: "sr-theme"        # localStorage key for the saved theme
 
 # ------------------------------------------------------------ design tokens --

@@ -31,7 +31,7 @@
 - **R004.3** Ensure repository links use exact paths for `nse-rag`, `nse-mcp`, and `speckit-lite`, never the GitHub profile as a repo link.
 - **R004.4** Add compact writing content linked to `https://suriyadeepan.github.io`; retain existing verified post links if present, otherwise use the blog index with 2–3 topic tags and no invented slugs.
 - **R004.5** Render the JSON profile spec lower on the page in an accessible, collapsed-by-default `<details>` drawer labeled `profile.json`.
-- **R004.6** Use monospace for UI chrome, tags, metrics, timestamps, table headers, architecture nodes, and code/JSON; use a legible sans-serif stack for prose and project descriptions.
+- **R004.6** Retain the original typography system: JetBrains Mono for body text and UI, with the existing Courier New display stack for headings and metric figures.
 - **R004.7** At widths below 768px, stack filterable table rows as zero-radius cards with `data-label` or equivalent and no horizontal overflow; stack metrics 2×2 or one column and flagship cards cleanly.
 - **R004.8** Add description, OpenGraph title/description/type `website`/URL `https://suriyadeepan.github.io/portfolio/`/image, and Twitter `summary_large_image` metadata. Use an existing suitable preview asset, or leave a clear TODO comment for one.
 - **R004.9** Render the positioning summary, Currently Building line, and four actions in Hero and Footer; render metrics directly below Hero, flagships before Projects, and a compact Writing & Technical Notes strip.
